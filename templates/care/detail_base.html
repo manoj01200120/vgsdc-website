@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n wagtailcore_tags wagtailimages_tags site_tags %}
+{% block content %}{% include "includes/page_header.html" %}
+<div class="shell grid gap-14 py-14 lg:grid-cols-[1.7fr_1fr] lg:gap-20 lg:py-20">
+  <div class="min-w-0">
+    {% if page.image %}<div class="photo mb-10 aspect-[16/9]">{% picture page.image format-{webp,jpeg} fill-{640x360,1280x720} sizes="(min-width: 64rem) 47rem, 92vw" %}</div>{% endif %}
+    <div class="prose-site max-w-[44rem]">{{ page.body|richtext }}</div>
+    {% block more %}{% endblock %}
+  </div>
+  <aside class="space-y-10">{% block aside %}{% endblock %}</aside>
+</div>
+{% block after %}{% endblock %}
+{% include "includes/book_band.html" %}{% endblock %}

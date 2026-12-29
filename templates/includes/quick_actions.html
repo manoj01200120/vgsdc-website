@@ -1,0 +1,7 @@
+{% load i18n site_tags %}{# Phones: a bar with the three things patients need most. Larger screens: WhatsApp only. #}
+<nav aria-label="{% trans 'Quick contact' %}" class="no-print fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-white md:hidden">
+  {% if hospital.phone %}<a href="tel:{{ hospital.phone|tel }}" class="flex min-h-15 flex-1 flex-col items-center justify-center text-[0.9375rem] leading-tight font-semibold text-ink no-underline">{% icon "phone" %}{% trans "Call" %}</a>{% endif %}
+  {% if social.whatsapp_url %}<a href="{{ social.whatsapp_url }}" rel="noopener" target="_blank" class="flex min-h-15 flex-1 flex-col items-center justify-center text-[0.9375rem] leading-tight font-semibold text-ink no-underline">{% icon "whatsapp" %}WhatsApp</a>{% endif %}
+  {% with booking=menu.by_kind.AppointmentPage %}{% if booking %}<a href="{{ booking.url }}" class="flex min-h-15 flex-1 flex-col items-center justify-center bg-primary text-[0.9375rem] leading-tight font-semibold text-white no-underline">{% icon "calendar" %}{% trans "Book" %}</a>{% endif %}{% endwith %}
+</nav>
+{% if social.whatsapp_url %}<a href="{{ social.whatsapp_url }}" rel="noopener" target="_blank" class="btn btn-primary no-print fixed right-6 bottom-6 z-30 hidden shadow-lg md:inline-flex">{% icon "whatsapp" %}WhatsApp</a>{% endif %}

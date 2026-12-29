@@ -1,0 +1,23 @@
+{
+  "name": "vgsdc-assets",
+  "private": true,
+  "description": "Only needed to change styles. The compiled files in static/ are committed.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build_assets.mjs && npm run css",
+    "css": "tailwindcss -i assets/css/app.css -o static/css/app.css --minify",
+    "watch": "tailwindcss -i assets/css/app.css -o static/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-kannada": "^5.0.0",
+    "@fontsource-variable/anek-latin": "^5.0.0",
+    "@fontsource-variable/noto-sans": "^5.0.0",
+    "@fontsource-variable/noto-sans-kannada": "^5.0.0",
+    "@fontsource-variable/noto-serif-kannada": "^5.0.0",
+    "@fontsource-variable/source-serif-4": "^5.0.0",
+    "@tailwindcss/cli": "4.3.5",
+    "lucide-static": "^1.0.0",
+    "simple-icons": "^13.0.0",
+    "tailwindcss": "4.3.5"
+  }
+}

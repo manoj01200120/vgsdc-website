@@ -1,0 +1,2 @@
+{% extends "care/detail_base.html" %}{% load i18n %}
+{% block aside %}{% if page.manufacturer or page.model_name %}<dl class="divide-y divide-line border-y border-line">{% if page.manufacturer %}<div class="py-3.5"><dt class="text-muted">{% trans "Manufacturer" %}</dt><dd class="font-semibold">{{ page.manufacturer }}</dd></div>{% endif %}{% if page.model_name %}<div class="py-3.5"><dt class="text-muted">{% trans "Model" %}</dt><dd class="font-semibold">{{ page.model_name }}</dd></div>{% endif %}</dl>{% endif %}{% endblock %}

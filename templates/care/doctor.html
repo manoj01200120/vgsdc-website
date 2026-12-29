@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n wagtailcore_tags wagtailimages_tags site_tags %}
+{% block content %}
+<div class="relative overflow-hidden border-b border-line bg-soft">
+  <div class="shell relative grid items-center gap-12 py-14 lg:grid-cols-[22rem_1fr] lg:gap-20 lg:py-20">
+    <div class="p-6"><div class="ringed mx-auto w-full max-w-72 lg:max-w-none">{% if page.image %}{% image page.image fill-720x720 format-webp loading="eager" %}{% endif %}</div></div>
+    <div>
+      {% with parent=page.get_parent %}<nav aria-label="{% trans 'Breadcrumb' %}" class="mb-5"><a class="link" href="{% pageurl parent %}">{{ parent.title }}</a></nav>{% endwith %}
+      <h1 class="h-page">{{ page.title }}</h1>
+      {% if page.specialisation %}<p class="lede mt-3">{{ page.specialisation }}</p>{% endif %}
+      <dl class="mt-7 grid max-w-2xl gap-x-10 gap-y-5 sm:grid-cols-2">
+        {% if page.qualifications %}<div><dt class="text-muted">{% trans "Qualifications" %}</dt><dd class="font-semibold">{{ page.qualifications }}</dd></div>{% endif %}
+        {% if page.years_of_experience is not None %}<div><dt class="text-muted">{% trans "Experience" %}</dt><dd class="font-semibold">{% blocktrans count years=page.years_of_experience %}{{ years }} year{% plural %}{{ years }} years{% endblocktrans %}</dd></div>{% endif %}
+        {% if page.languages %}<div><dt class="text-muted">{% trans "Languages" %}</dt><dd class="font-semibold">{{ page.languages }}</dd></div>{% endif %}
+      </dl>
+      {% if page.is_sample %}<p class="mt-6">{% include "includes/sample.html" with item=page %}</p>{% endif %}
+      {% if page.accepts_appointments and menu.by_kind.AppointmentPage %}<a class="btn btn-primary mt-8" href="{{ menu.by_kind.AppointmentPage.url }}?doctor={{ page.slug }}">{% icon "calendar" %}{% trans "Request an appointment" %}</a>{% endif %}
+    </div>
+  </div>
+</div>
+<div class="shell grid gap-14 py-14 lg:grid-cols-[1.5fr_1fr] lg:gap-24 lg:py-20">
+  <div class="space-y-12">
+    {% if page.biography %}<section><h2 class="text-3xl">{% trans "About the doctor" %}</h2><div class="prose-site mt-5 max-w-[44rem]">{{ page.biography|richtext }}</div></section>{% endif %}
+    {% trans "Related services" as services_heading %}{% include "care/includes/link_list.html" with items=services heading=services_heading %}
+  </div>
+  <aside class="space-y-12">
+    {% if page.timings.all %}<section><h2 class="text-2xl">{% trans "Consultation timings" %}</h2><dl class="mt-4 divide-y divide-line border-y border-line">{% for row in page.timings.all %}<div class="flex justify-between gap-6 py-3"><dt>{{ row.get_day_display }}</dt><dd class="text-right font-medium">{% if row.opens %}{{ row.opens|time:"g:i A" }} – {{ row.closes|time:"g:i A" }}{% endif %}{% if row.note %}<span class="block font-normal text-muted">{{ row.note }}</span>{% endif %}</dd></div>{% endfor %}</dl></section>{% endif %}
+    {% trans "Specialities" as specialities_heading %}{% include "care/includes/link_list.html" with items=specialities heading=specialities_heading %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "care/index_base.html" %}{% load i18n wagtailcore_tags %}
+{% block listing %}
+{% if specialities %}<nav aria-label="{% trans 'Filter by speciality' %}" class="mb-10"><ul class="flex flex-wrap gap-2.5">
+  <li><a class="chip" href="{% pageurl page %}"{% if not selected %} aria-current="true"{% endif %}>{% trans "All" %}</a></li>
+  {% for item in specialities %}<li><a class="chip" href="?speciality={{ item.slug }}"{% if selected == item %} aria-current="true"{% endif %}>{{ item.title }}</a></li>{% endfor %}
+</ul></nav>{% endif %}
+{% if items %}<ul class="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">{% for doctor in items %}<li>{% include "includes/doctor_card.html" %}</li>{% endfor %}</ul>
+{% else %}<p class="lede">{% trans "No doctors are listed for this speciality yet." %}</p>{% endif %}{% endblock %}

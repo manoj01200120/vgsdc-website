@@ -1,0 +1,2 @@
+{% load i18n %}<p>{% trans "QR codes are created from the links above. Save your changes first, then download:" %}</p>
+<ul>{% for link in self.instance.links %}<li><a href="{% url 'social_qr' network=link.key fmt='png' %}">{{ link.label }} (PNG)</a></li>{% empty %}<li>{% trans "No links yet." %}</li>{% endfor %}</ul>

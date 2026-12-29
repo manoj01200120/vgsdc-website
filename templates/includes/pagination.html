@@ -1,0 +1,6 @@
+{% load i18n %}{% if items.paginator.num_pages > 1 %}
+<nav aria-label="{% trans 'Pages' %}" class="mt-14 flex flex-wrap items-center justify-center gap-4">
+  {% if items.has_previous %}<a class="btn btn-outline" rel="prev" href="{% querystring page=items.previous_page_number %}">{% trans "Previous" %}</a>{% endif %}
+  <p>{% blocktrans with number=items.number total=items.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktrans %}</p>
+  {% if items.has_next %}<a class="btn btn-outline" rel="next" href="{% querystring page=items.next_page_number %}">{% trans "Next" %}</a>{% endif %}
+</nav>{% endif %}

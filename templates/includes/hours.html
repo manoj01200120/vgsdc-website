@@ -1,0 +1,4 @@
+{% load i18n site_tags %}<dl class="divide-y {% if dark %}divide-white/15{% else %}divide-line{% endif %}">
+  {% for row in hospital.working_hours.all %}<div class="flex justify-between gap-6 py-2.5"><dt>{{ row.get_day_display }}</dt><dd class="text-right font-medium">{% if row.opens %}{{ row.opens|time:"g:i A" }} – {{ row.closes|time:"g:i A" }}{% else %}{% trans "Closed" %}{% endif %}</dd></div>{% endfor %}
+</dl>
+{% if hospital.hours_note %}<p class="mt-3 {% if dark %}text-white/80{% else %}text-muted{% endif %}">{{ hospital|tr:"hours_note" }}</p>{% endif %}

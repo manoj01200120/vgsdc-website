@@ -1,0 +1,192 @@
+@import "tailwindcss" source(none);
+@import "./fonts.css";
+@source "../../templates";
+@source "../../apps/**/*.py";
+@source "../../static/js";
+
+/* Colours and fonts come from /theme.css, which is generated from the CMS
+   (Settings > Branding). The fallbacks below apply if that file is unavailable. */
+@theme inline {
+  --color-primary: var(--brand-primary, #1d5fbf);
+  --color-ink: var(--brand-ink, #0b2550);
+  --color-tint: var(--brand-tint, #eaf2fc);
+  --color-glow: var(--brand-glow, #8dbbf2);
+  --color-primary-deep: color-mix(in oklab, var(--color-primary) 78%, black);
+  --color-soft: color-mix(in oklab, var(--color-tint) 45%, white);
+  --color-line: color-mix(in oklab, var(--color-ink) 14%, white);
+  --color-muted: color-mix(in oklab, var(--color-ink) 74%, white);
+  --font-heading: var(--brand-heading-font, "Anek Latin Variable", "Anek Kannada Variable", sans-serif);
+  --font-body: var(--brand-body-font, "Anek Latin Variable", "Anek Kannada Variable", sans-serif);
+  --ease-calm: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-body text-[1.0625rem] leading-[1.65] text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading font-semibold text-balance;
+    line-height: 1.12;
+    letter-spacing: -0.018em;
+  }
+  /* Kannada letters stack marks above and below, so they need more line height. */
+  :lang(kn) :is(h1, h2, h3, h4), :is(h1, h2, h3, h4):lang(kn) {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  p { @apply text-pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-glow); }
+  ::selection { @apply bg-primary text-white; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-20 lg:py-28; }
+
+  .h-display { font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.03em; }
+  .h-page { font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem); line-height: 1.06; letter-spacing: -0.025em; }
+  .h-section { font-size: clamp(1.85rem, 1.45rem + 1.7vw, 2.85rem); }
+  .h-item { @apply text-xl sm:text-[1.4rem]; }
+  :lang(kn) .h-display, .h-display:lang(kn) { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.28; }
+  :lang(kn) .h-page { line-height: 1.32; }
+  .lede { @apply text-lg text-muted sm:text-xl; line-height: 1.55; }
+
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-full px-6 py-2.5 text-center font-semibold no-underline transition duration-300 ease-calm;
+  }
+  .btn-primary { @apply bg-primary text-white hover:bg-primary-deep; }
+  .btn-outline { @apply border border-line bg-white text-ink hover:border-primary hover:text-primary; }
+  .btn-light { @apply bg-white text-ink hover:bg-tint; }
+  .btn-outline-light { @apply border border-white/40 text-white hover:border-white hover:bg-white/10; }
+
+  .link { @apply font-semibold text-primary underline decoration-primary/30 decoration-1 underline-offset-4 transition-colors hover:decoration-primary; }
+  .link-arrow { @apply inline-flex items-center gap-2 font-semibold text-primary; }
+  .link-arrow svg { @apply transition-transform duration-300 ease-calm; }
+  a:hover > .link-arrow svg, .link-arrow:hover svg { transform: translateX(4px); }
+
+  .sample { @apply inline-flex items-center rounded-full border border-dashed border-primary/50 bg-white px-2.5 py-0.5 text-[0.8125rem] font-medium text-primary; line-height: 1.5; }
+
+  .chip { @apply inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 font-medium text-ink no-underline transition-colors hover:border-primary hover:text-primary; }
+  .chip[aria-current="true"] { @apply border-primary bg-primary text-white; }
+
+  /* The ring motif: photographs sit inside the same circles as the homepage animation. */
+  .ringed { @apply relative aspect-square rounded-full; box-shadow: 0 0 0 0.6rem white, 0 0 0 calc(0.6rem + 1px) var(--color-glow), 0 0 0 1.5rem color-mix(in oklab, var(--color-tint) 70%, transparent); }
+  .ringed img { @apply size-full rounded-full object-cover; }
+
+  /* Still rings used behind page headings and dark sections. */
+  .still-rings { pointer-events: none; position: absolute; aspect-ratio: 1; border-radius: 50%;
+    background: repeating-radial-gradient(circle closest-side, transparent 0 calc(12.5% - 1.5px), color-mix(in oklab, var(--color-glow) 55%, transparent) 12.5%, transparent calc(12.5% + 1px));
+    mask-image: radial-gradient(closest-side, black 55%, transparent); }
+
+  .photo { @apply overflow-hidden rounded-2xl bg-tint; }
+  .photo img { @apply size-full object-cover transition-transform duration-700 ease-calm; }
+  a:hover .photo img { transform: scale(1.03); }
+
+  .prose-site > * + * { @apply mt-5; }
+  .prose-site h2 { @apply mt-12 text-3xl; }
+  .prose-site h3 { @apply mt-9 text-2xl; }
+  .prose-site ul { @apply list-disc space-y-2 pl-6 marker:text-primary; }
+  .prose-site ol { @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-primary; }
+  .prose-site a { @apply font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary; }
+  .prose-site hr { @apply border-line; }
+
+  /* Forms */
+  .label { @apply mb-1.5 block font-semibold; }
+  .field { @apply block min-h-13 w-full rounded-xl border border-ink/45 bg-white px-4 py-2.5 text-ink transition-shadow; }
+  .field:focus { @apply border-primary outline-none; box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 22%, transparent); }
+  .field[aria-invalid="true"] { @apply border-red-700; }
+  select.field { @apply appearance-none pr-11; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2550' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; background-size: 1.15rem; }
+  .check { @apply mt-1 size-5 shrink-0 accent-primary; }
+  .error { @apply mt-1.5 font-medium text-red-700; }
+  .trap { position: absolute; left: -10000px; }
+
+  /* Main menu */
+  .nav-link { @apply flex min-h-11 items-center gap-1.5 rounded-full px-3.5 font-medium text-ink no-underline transition-colors hover:text-primary; }
+  .nav-link[aria-current], .nav-link.is-active { @apply text-primary; }
+  @media (width >= 72rem) {
+    .submenu { @apply invisible absolute top-full left-0 min-w-64 translate-y-1 rounded-2xl border border-line bg-white p-2 opacity-0 transition duration-200; box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--color-ink) 45%, transparent); }
+    .has-submenu:hover .submenu, .has-submenu [aria-expanded="true"] + .submenu { @apply visible translate-y-0 opacity-100; }
+  }
+  @media (width < 72rem) {
+    .js .site-menu:not(.is-open) { display: none; }
+    .js .submenu:not(.is-open) { display: none; }
+  }
+
+  /* Sections rise gently into place where the browser supports scroll timelines. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    }
+  }
+}
+
+@keyframes rise { from { opacity: 0.35; transform: translateY(28px); } }
+
+/* --- Homepage rings ---------------------------------------------------------
+   Discs stacked from largest to smallest. Each one swells and settles a moment
+   after its neighbour, so the movement ripples in and out. Only "transform" is
+   animated, which the graphics processor handles without repainting. */
+@layer components {
+  .hero-rings {
+    --n: var(--ring-count, 9);
+    position: absolute; aspect-ratio: 1;
+    width: clamp(34rem, 74vw, 74rem);
+    left: 50%; top: 62%;
+    translate: -50% 0;
+    perspective: 1500px;
+    pointer-events: none;
+  }
+  @media (width >= 64rem) { .hero-rings { left: 76%; top: 50%; translate: -50% -50%; } }
+  .hero-rings__stage { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 900ms var(--ease-calm); transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+  .hero-ring {
+    --mix: calc((var(--i) - 1) / (var(--n) - 1) * 100%);
+    --base: color-mix(in oklab, var(--ring-inner, #3f86de) var(--mix), var(--ring-outer, #fff));
+    --shade: color-mix(in oklab, var(--color-ink) calc(var(--ring-shadow, 0.55) * 62%), transparent);
+    position: absolute; border-radius: 50%;
+    inset: calc((var(--i) - 1) * 50% / var(--n));
+    background: linear-gradient(140deg, color-mix(in oklab, var(--base) 55%, white), var(--base) 48%, color-mix(in oklab, var(--base) 82%, var(--color-ink)));
+    box-shadow:
+      inset 3px 4px 8px rgb(255 255 255 / 0.85),
+      inset -6px -9px 22px color-mix(in oklab, var(--color-ink) calc(var(--ring-shadow, 0.55) * 18%), transparent),
+      1.1rem 1.6rem 2.6rem -0.5rem var(--shade);
+    --z: calc(var(--i) * 126px / var(--n));
+    transform: translateZ(var(--z));
+    animation: ring-drift var(--ring-cycle, 14s) ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) / var(--n) * var(--ring-cycle, 14s) * -1.4);
+    animation-play-state: paused;
+  }
+  .is-playing .hero-ring { animation-play-state: running; will-change: transform; }
+  .hero-ring:nth-child(1) { --i: 1; } .hero-ring:nth-child(2) { --i: 2; }
+  .hero-ring:nth-child(3) { --i: 3; } .hero-ring:nth-child(4) { --i: 4; }
+  .hero-ring:nth-child(5) { --i: 5; } .hero-ring:nth-child(6) { --i: 6; }
+  .hero-ring:nth-child(7) { --i: 7; } .hero-ring:nth-child(8) { --i: 8; }
+  .hero-ring:nth-child(9) { --i: 9; } .hero-ring:nth-child(10) { --i: 10; }
+  .hero-ring:nth-child(11) { --i: 11; } .hero-ring:nth-child(12) { --i: 12; }
+
+  /* Keeps the text side of the rings pale enough to read over. */
+  .hero-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, white 38%, rgb(255 255 255 / 0.55) 66%, transparent); }
+  @media (width >= 64rem) { .hero-veil { background: linear-gradient(to right, white 22%, rgb(255 255 255 / 0.86) 42%, transparent 66%); } }
+}
+@keyframes ring-drift {
+  from { transform: translateZ(calc(var(--z) - var(--ring-travel, 0.45) * 20px)) scale(calc(1 - var(--ring-travel, 0.45) * 0.1)); }
+  to { transform: translateZ(calc(var(--z) + var(--ring-travel, 0.45) * 20px)) scale(calc(1 + var(--ring-travel, 0.45) * 0.1)); }
+}
+
+@media print {
+  .no-print, .hero-rings, .still-rings { display: none !important; }
+}

@@ -1,0 +1,29 @@
+{% load static i18n wagtailcore_tags wagtailimages_tags wagtailuserbar site_tags %}{% get_current_language as LANGUAGE_CODE %}{% page_languages as languages %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "includes/meta.html" %}
+  <link rel="preload" href="{% static 'fonts/anek-latin-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% url 'theme_css' %}?v={{ branding.updated_at|date:'U' }}-{{ hero_animation.updated_at|date:'U' }}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/site.js' %}" type="module"></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body class="pb-16 md:pb-0">
+  <a href="#main" class="btn btn-primary sr-only z-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">{% trans "Skip to content" %}</a>
+  {% if hospital.show_sample_notice %}
+    <p class="on-dark no-print bg-ink px-5 py-2 text-center text-[0.9375rem] leading-snug text-white">{% trans "Demonstration website. Names, contact details and images marked as samples are placeholders." %}</p>
+  {% endif %}
+  {% include "includes/header.html" %}
+  <main id="main" tabindex="-1" class="outline-none"{% if page.alias_of_id %} lang="en"{% endif %}>
+    {% if page.alias_of_id %}
+      <p class="shell pt-6 text-muted" lang="{{ LANGUAGE_CODE }}">{% trans "This page is not available in Kannada yet, so it is shown in English." %}</p>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "includes/footer.html" %}
+  {% include "includes/quick_actions.html" %}
+  {% wagtailuserbar %}
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% load i18n %}
+<figure class="flex flex-col">
+  {% if item.video %}<div class="mb-5">{% include "includes/video.html" with video=item.video %}</div>{% endif %}
+  {% if item.quote %}<blockquote lang="{{ item.language }}"{% if item.language == "ur" %} dir="rtl"{% endif %} class="text-xl leading-relaxed text-pretty">“{{ item.quote }}”</blockquote>{% endif %}
+  {% if item.translation %}<details class="mt-3"><summary class="cursor-pointer font-semibold text-primary">{% trans "Read in English" %}</summary><p class="mt-2 text-muted" lang="en">{{ item.translation }}</p></details>{% endif %}
+  <figcaption class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-line pt-4">
+    <span class="font-semibold">{{ item.display_name }}</span>
+    {% if item.procedure and not hide_procedure %}<span class="text-muted">{{ item.procedure.localized.title }}</span>{% endif %}
+    {% include "includes/sample.html" %}
+  </figcaption>
+</figure>

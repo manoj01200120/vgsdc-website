@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}{% include "includes/page_header.html" %}
+<div class="shell py-14 lg:py-20">{% block listing %}
+  {% if items %}<ul class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">{% for item in items %}<li>{% include "care/includes/entry_card.html" %}</li>{% endfor %}</ul>
+  {% else %}<p class="lede">{% trans "Nothing has been published here yet." %}</p>{% endif %}{% endblock %}</div>
+{% include "includes/book_band.html" %}{% endblock %}

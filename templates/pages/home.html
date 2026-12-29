@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load static i18n wagtailcore_tags site_tags %}
+{% block scripts %}<script src="{% static 'js/hero.js' %}" type="module"></script>{% endblock %}
+{% block content %}
+{% if page.announcement %}<p class="bg-tint px-5 py-2.5 text-center font-medium">{{ page.announcement }}</p>{% endif %}
+<section data-hero data-follow-pointer="{{ hero_animation.follow_pointer|yesno:'true,false' }}" class="relative isolate overflow-hidden border-b border-line">
+  <div class="hero-rings -z-20" aria-hidden="true"><div class="hero-rings__stage">{% for ring in hero_animation.rings %}<span class="hero-ring"></span>{% endfor %}</div></div>
+  <div class="hero-veil -z-10" aria-hidden="true"></div>
+  <div class="shell flex min-h-[44rem] flex-col justify-between pt-14 pb-8 sm:pt-20 lg:min-h-[min(48rem,calc(100svh-7rem))] lg:pt-24">
+    <div class="max-w-2xl">
+      <h1 class="h-display">{{ page.hero_title }}</h1>
+      {% if page.hero_text %}<p class="lede mt-6 max-w-xl text-ink">{{ page.hero_text }}</p>{% endif %}
+      <div class="mt-8 flex flex-wrap gap-3">
+        {% with booking=menu.by_kind.AppointmentPage doctors=menu.by_kind.DoctorIndexPage %}
+          {% if booking %}<a class="btn btn-primary" href="{{ booking.url }}">{% if page.hero_button_text %}{{ page.hero_button_text }}{% else %}{% trans "Book appointment" %}{% endif %}</a>{% endif %}
+          {% if doctors %}<a class="btn btn-outline" href="{{ doctors.url }}">{% trans "Meet our doctors" %}</a>{% endif %}
+        {% endwith %}
+      </div>
+    </div>
+    <div class="mt-72 flex flex-wrap items-end gap-4 lg:mt-16">
+      {% with booking=menu.by_kind.AppointmentPage %}{% if booking and hero_specialities %}
+      <form action="{{ booking.url }}" method="get" class="grid w-full gap-4 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-28px_rgb(11_37_80/0.55)] sm:grid-cols-[1.4fr_1fr_auto] sm:items-end sm:p-6 lg:max-w-3xl">
+        <div><label class="label" for="hero-speciality">{% trans "What do you need help with?" %}</label>
+          <select class="field" id="hero-speciality" name="speciality">{% for item in hero_specialities %}<option value="{{ item.slug }}">{{ item.title }}</option>{% endfor %}</select></div>
+        <div><label class="label" for="hero-date">{% trans "Preferred date" %}</label>
+          <input class="field" id="hero-date" type="date" name="preferred_date" min="{% now 'Y-m-d' %}"></div>
+        <button class="btn btn-primary min-h-13">{% trans "Continue" %}</button>
+      </form>{% endif %}{% endwith %}
+      {% if hero_animation.enabled %}
+      <button type="button" hidden data-hero-toggle class="btn btn-outline ml-auto">
+        <span data-when-playing class="flex items-center gap-2">{% icon "pause" %}{% trans "Pause animation" %}</span>
+        <span data-when-paused hidden class="flex items-center gap-2">{% icon "play" %}{% trans "Play animation" %}</span>
+      </button>{% endif %}
+    </div>
+  </div>
+</section>
+{% for block in page.sections %}{% include_block block %}{% endfor %}
+{% endblock %}

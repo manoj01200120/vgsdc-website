@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n site_tags %}
+{% block content %}{% include "includes/page_header.html" %}
+<div class="shell grid gap-14 py-14 lg:grid-cols-[1.7fr_1fr] lg:gap-20 lg:py-20">
+  <div>{% if reference %}{% include "engagement/thanks.html" %}{% else %}
+    <form method="post" action="{{ request.path }}" novalidate data-request-form class="space-y-7">{% csrf_token %}{% include "engagement/form_errors.html" %}
+      <div class="grid gap-7 sm:grid-cols-2">
+        {% include "engagement/field.html" with field=form.patient_name css="sm:col-span-2" %}
+        {% include "engagement/field.html" with field=form.phone %}{% include "engagement/field.html" with field=form.email %}
+        {% include "engagement/field.html" with field=form.speciality %}{% include "engagement/field.html" with field=form.doctor %}
+        {% include "engagement/field.html" with field=form.preferred_date %}
+      </div>
+      <p class="border-l-4 border-glow pl-5 text-muted">{% trans "Please do not send medical history or reports here. You can discuss these privately with your doctor." %}</p>
+      {% include "engagement/form_common.html" %}
+      <button type="submit" class="btn btn-primary">{% trans "Send request" %}</button>
+    </form>{% endif %}</div>
+  <aside><h2 class="text-2xl">{% trans "Prefer to talk to us?" %}</h2><div class="mt-6">{% include "includes/contact_details.html" %}</div><h2 class="mt-10 text-2xl">{% trans "Working hours" %}</h2><div class="mt-3">{% include "includes/hours.html" %}</div></aside>
+</div>{% endblock %}

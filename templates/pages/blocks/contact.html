@@ -1,0 +1,12 @@
+{% load i18n site_tags %}
+<section class="section">
+  <div class="shell">
+    {% include "pages/blocks/_head.html" %}
+    <div class="mt-12 grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
+      <div>{% include "includes/contact_details.html" %}
+        {% if social.links %}<h3 class="mt-10 text-lg">{% trans "Follow us" %}</h3><div class="mt-4">{% include "includes/social_links.html" %}</div>{% endif %}</div>
+      <div><h3 class="text-xl">{% trans "Working hours" %}</h3><div class="mt-4">{% include "includes/hours.html" %}</div>
+        {% if menu.by_kind.ContactPage %}<a class="btn btn-outline mt-8" href="{{ menu.by_kind.ContactPage.url }}">{% trans "Send an enquiry" %}</a>{% endif %}</div>
+    </div>
+  </div>
+</section>

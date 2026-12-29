@@ -1,0 +1,9 @@
+{% extends "care/detail_base.html" %}{% load i18n wagtailcore_tags %}
+{% block more %}
+{% if page.preparation %}<section class="mt-12"><h2 class="text-3xl">{% trans "How to prepare" %}</h2><div class="prose-site mt-4 max-w-[44rem]">{{ page.preparation|richtext }}</div></section>{% endif %}
+{% if page.recovery %}<section class="mt-12"><h2 class="text-3xl">{% trans "Recovery and aftercare" %}</h2><div class="prose-site mt-4 max-w-[44rem]">{{ page.recovery|richtext }}</div></section>{% endif %}
+{% if page.video.consent_confirmed %}<section class="mt-12"><h2 class="mb-5 text-3xl">{% trans "Video" %}</h2>{% include "includes/video.html" with video=page.video %}</section>{% endif %}
+<p class="mt-12 border-l-4 border-glow pl-5 text-muted">{% trans "This page gives general information and does not replace advice from your doctor." %}</p>
+{% endblock %}
+{% block aside %}{% include "care/includes/speciality_link.html" %}{% endblock %}
+{% block after %}{% if testimonials %}<section class="section bg-soft"><div class="shell"><h2 class="h-section">{% trans "What patients say" %}</h2><div class="mt-10 grid gap-12 md:grid-cols-2">{% for item in testimonials %}{% include "includes/testimonial.html" with hide_procedure=True %}{% endfor %}</div></div></section>{% endif %}{% endblock %}

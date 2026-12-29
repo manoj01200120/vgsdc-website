@@ -1,0 +1,11 @@
+{% load i18n site_tags %}{% with booking=menu.by_kind.AppointmentPage %}{% if booking %}
+<section class="on-dark relative overflow-hidden bg-ink text-white">
+  <div class="still-rings top-1/2 -right-48 w-[50rem] -translate-y-1/2 opacity-40" aria-hidden="true"></div>
+  <div class="shell relative flex flex-wrap items-center justify-between gap-8 py-14 lg:py-16">
+    <h2 class="h-section max-w-xl">{% trans "Would you like to speak to a doctor?" %}</h2>
+    <div class="flex flex-wrap gap-3">
+      <a class="btn btn-light" href="{{ booking.url }}{{ query }}">{% trans "Book appointment" %}</a>
+      {% if hospital.phone %}<a class="btn btn-outline-light" href="tel:{{ hospital.phone|tel }}">{% icon "phone" %}{{ hospital.phone }}</a>{% endif %}
+    </div>
+  </div>
+</section>{% endif %}{% endwith %}

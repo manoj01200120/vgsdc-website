@@ -1,0 +1,1080 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 16:35+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "One or two sentences, used in lists and search results."
+msgstr ""
+
+msgid "specialities list"
+msgstr ""
+
+msgid "speciality"
+msgstr ""
+
+msgid "specialities"
+msgstr ""
+
+msgid "medical services list"
+msgstr ""
+
+msgid "show on the homepage"
+msgstr ""
+
+msgid "medical service"
+msgstr ""
+
+msgid "procedures list"
+msgstr ""
+
+msgid "how to prepare"
+msgstr ""
+
+msgid "recovery and aftercare"
+msgstr ""
+
+msgid "procedure"
+msgstr ""
+
+msgid "medical equipment list"
+msgstr ""
+
+msgid "medical equipment"
+msgstr ""
+
+msgid "doctors list"
+msgstr ""
+
+msgid "profile photograph"
+msgstr ""
+
+msgid "Shown under the name, such as “Obstetrician”."
+msgstr ""
+
+msgid "languages spoken"
+msgstr ""
+
+msgid "related services"
+msgstr ""
+
+msgid "can be chosen for appointments"
+msgstr ""
+
+msgid "Credentials"
+msgstr ""
+
+msgid "consultation time"
+msgstr ""
+
+msgid "Consultation timings"
+msgstr ""
+
+msgid "Areas of care"
+msgstr ""
+
+msgid "doctor"
+msgstr ""
+
+msgid "name (Kannada)"
+msgstr ""
+
+msgid "case category"
+msgstr ""
+
+msgid "case categories"
+msgstr ""
+
+msgid "clinical case library"
+msgstr ""
+
+msgid "Required before publishing."
+msgstr ""
+
+msgid "short description"
+msgstr ""
+
+msgid "cover image"
+msgstr ""
+
+msgid "educational video"
+msgstr ""
+
+msgid "fully anonymised"
+msgstr ""
+
+msgid ""
+"No name, face, date of birth, record number, exact date or other identifying "
+"detail appears in the text, images, file names or video."
+msgstr ""
+
+msgid "patient consent on file"
+msgstr ""
+
+msgid "Written consent for educational publication is held by the hospital."
+msgstr ""
+
+msgid "Clinician who approved publication. Not public."
+msgstr ""
+
+msgid ""
+"Never enter anything that could identify a patient. A case cannot be "
+"published until all three items below are complete."
+msgstr ""
+
+msgid "Approval"
+msgstr ""
+
+msgid "image"
+msgstr ""
+
+msgid "Approved images"
+msgstr ""
+
+msgid "clinical case"
+msgstr ""
+
+msgid "A case cannot be live without anonymisation, consent and approval."
+msgstr ""
+
+msgid "Case categories"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Tuesday"
+msgstr ""
+
+msgid "Wednesday"
+msgstr ""
+
+msgid "Thursday"
+msgstr ""
+
+msgid "Friday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "from"
+msgstr ""
+
+msgid "to"
+msgstr ""
+
+msgid "Enter both times, or leave both empty."
+msgstr ""
+
+msgid "The end time must be after the start time."
+msgstr ""
+
+msgid "hospital name"
+msgstr ""
+
+msgid "hospital name (Kannada)"
+msgstr ""
+
+msgid "tagline (Kannada)"
+msgstr ""
+
+msgid "footer text (Kannada)"
+msgstr ""
+
+msgid "main phone number"
+msgstr ""
+
+msgid "public email address"
+msgstr ""
+
+msgid "address (Kannada)"
+msgstr ""
+
+msgid "Shown under the working hours."
+msgstr ""
+
+msgid "hours note (Kannada)"
+msgstr ""
+
+msgid "Google Maps link"
+msgstr ""
+
+msgid "In Google Maps choose Share, then copy the link."
+msgstr ""
+
+msgid "Google Maps embed address"
+msgstr ""
+
+msgid ""
+"In Google Maps choose Share, then Embed a map. Paste only the address inside "
+"src=\"…\"."
+msgstr ""
+
+msgid "staff notification address"
+msgstr ""
+
+msgid ""
+"Receives a short alert for each new request. Alerts never contain patient "
+"details."
+msgstr ""
+
+msgid "show the sample content notice"
+msgstr ""
+
+msgid "Turn off once all sample content has been replaced."
+msgstr ""
+
+msgid "Hospital"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "day"
+msgstr ""
+
+msgid "Working hours"
+msgstr ""
+
+msgid "hospital information"
+msgstr ""
+
+msgid "Leave both times empty to show the day as closed."
+msgstr ""
+
+msgid "working hours"
+msgstr ""
+
+msgid "Anek (modern, designed for English and Kannada)"
+msgstr ""
+
+msgid "Source Serif and Noto Serif Kannada (classic)"
+msgstr ""
+
+msgid "Noto Sans (neutral)"
+msgstr ""
+
+msgid ""
+"A transparent PNG or WebP. Until one is chosen, a temporary mark is shown."
+msgstr ""
+
+msgid "Optional light version for the dark footer."
+msgstr ""
+
+msgid "Square image, at least 192 × 192 pixels."
+msgstr ""
+
+msgid "Shown when a page without its own image is shared on social media."
+msgstr ""
+
+msgid "primary colour"
+msgstr ""
+
+msgid "Buttons and links."
+msgstr ""
+
+msgid "dark colour"
+msgstr ""
+
+msgid "Text, footer and dark sections."
+msgstr ""
+
+msgid "pale colour"
+msgstr ""
+
+msgid "Soft section backgrounds."
+msgstr ""
+
+msgid "highlight colour"
+msgstr ""
+
+msgid "Decoration and details on dark sections."
+msgstr ""
+
+msgid "Logo and images"
+msgstr ""
+
+msgid "Colours"
+msgstr ""
+
+msgid "Typography"
+msgstr ""
+
+msgid "branding"
+msgstr ""
+
+#, python-format
+msgid "Text would be hard to read (contrast %(ratio).1f, needs %(needed)s)."
+msgstr ""
+
+msgid "animate the background"
+msgstr ""
+
+msgid "When off, the rings are shown as a still picture."
+msgstr ""
+
+msgid "number of rings"
+msgstr ""
+
+msgid "4 to 12."
+msgstr ""
+
+msgid "seconds per movement"
+msgstr ""
+
+msgid "6 to 40. Higher is slower and calmer."
+msgstr ""
+
+msgid "inward and outward movement"
+msgstr ""
+
+msgid "0 to 100."
+msgstr ""
+
+msgid "shadow depth"
+msgstr ""
+
+msgid "outer ring colour"
+msgstr ""
+
+msgid "inner ring colour"
+msgstr ""
+
+msgid "tilt slightly towards the pointer"
+msgstr ""
+
+msgid "Desktop only."
+msgstr ""
+
+msgid ""
+"Visitors can always pause the movement, and it starts paused for people who "
+"ask their device for reduced motion."
+msgstr ""
+
+msgid "homepage animation"
+msgstr ""
+
+msgid "WhatsApp number"
+msgstr ""
+
+msgid "Include the country code, such as +91 98765 43210."
+msgstr ""
+
+msgid "WhatsApp opening message"
+msgstr ""
+
+msgid "WhatsApp opening message (Kannada)"
+msgstr ""
+
+msgid "show QR codes on the contact page"
+msgstr ""
+
+msgid "QR codes for print"
+msgstr ""
+
+msgid "social media"
+msgstr ""
+
+msgid "Start the number with + and the country code."
+msgstr ""
+
+msgid "On its own"
+msgstr ""
+
+msgid "Under “About”"
+msgstr ""
+
+msgid "Under “Care”"
+msgstr ""
+
+msgid "Under “For patients”"
+msgstr ""
+
+msgid "Footer only"
+msgstr ""
+
+msgid "Shown when this page is shared. 1200 × 630 pixels works best."
+msgstr ""
+
+msgid "menu position"
+msgstr ""
+
+msgid "sample content"
+msgstr ""
+
+msgid ""
+"Labels this page as sample content. Untick once the real details are in."
+msgstr ""
+
+msgid "Search engines and sharing"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Care"
+msgstr ""
+
+msgid "For patients"
+msgstr ""
+
+msgid "Enter a colour as # followed by six characters, such as #1D5FBF."
+msgstr ""
+
+msgid "Enter a valid phone number, such as +91 98765 43210."
+msgstr ""
+
+msgid "Enter a phone number with 8 to 15 digits."
+msgstr ""
+
+#, python-format
+msgid "Enter an https:// link on %(hosts)s."
+msgstr ""
+
+#, python-format
+msgid "This file type is not allowed. Use: %(types)s."
+msgstr ""
+
+#, python-format
+msgid "This file is too large. The limit is %(limit)s MB."
+msgstr ""
+
+msgid "The contents of this file do not match its file type."
+msgstr ""
+
+msgid "Use letters only, please."
+msgstr ""
+
+msgid "Enter a name."
+msgstr ""
+
+msgid "Please confirm that you have read the privacy notice."
+msgstr ""
+
+msgid "Enter a valid email address."
+msgstr ""
+
+msgid "Patient name"
+msgstr ""
+
+msgid "Phone number"
+msgstr ""
+
+msgid "Email address (optional)"
+msgstr ""
+
+msgid "Preferred speciality"
+msgstr ""
+
+msgid "No preference"
+msgstr ""
+
+msgid "Preferred doctor"
+msgstr ""
+
+msgid "Preferred date"
+msgstr ""
+
+msgid "Choose today or a later date."
+msgstr ""
+
+#, python-format
+msgid "Choose a date within the next %(days)s days."
+msgstr ""
+
+msgid "Choose a speciality or a doctor."
+msgstr ""
+
+msgid "Your name"
+msgstr ""
+
+msgid "Email address"
+msgstr ""
+
+msgid "Topic"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Enter a phone number or an email address."
+msgstr ""
+
+msgid "website language"
+msgstr ""
+
+msgid "privacy notice accepted"
+msgstr ""
+
+msgid "Scheduling notes only. Do not record medical information here."
+msgstr ""
+
+msgid "last updated by"
+msgstr ""
+
+msgid "received"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "Contacted"
+msgstr ""
+
+msgid "Confirmed"
+msgstr ""
+
+msgid "Completed"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "preferred doctor"
+msgstr ""
+
+msgid "preferred speciality"
+msgstr ""
+
+msgid "Kept as text so the request still makes sense if a page is deleted."
+msgstr ""
+
+msgid "appointment request"
+msgstr ""
+
+msgid "Answered"
+msgstr ""
+
+msgid "Closed"
+msgstr ""
+
+msgid "General question"
+msgstr ""
+
+msgid "Services and facilities"
+msgstr ""
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Careers"
+msgstr ""
+
+msgid "contact enquiry"
+msgstr ""
+
+msgid "contact enquiries"
+msgstr ""
+
+msgid "message after sending"
+msgstr ""
+
+msgid ""
+"Too many requests were sent from this connection. Please call us instead."
+msgstr ""
+
+msgid "appointment booking page"
+msgstr ""
+
+msgid "contact page"
+msgstr ""
+
+msgid "Appointments"
+msgstr ""
+
+msgid "Follow-up"
+msgstr ""
+
+msgid "Request"
+msgstr ""
+
+msgid "Enquiries"
+msgstr ""
+
+msgid "Enquiry"
+msgstr ""
+
+msgid "Requests"
+msgstr ""
+
+msgid "new appointment requests"
+msgstr ""
+
+msgid "new enquiries"
+msgstr ""
+
+msgid "approval and consent confirmed"
+msgstr ""
+
+msgid ""
+"Tick only when the hospital has approved this item and holds written consent "
+"from anyone who appears in it or is quoted. Required before publishing."
+msgstr ""
+
+msgid "This cannot be published until approval and consent are confirmed."
+msgstr ""
+
+msgid "title (Kannada)"
+msgstr ""
+
+msgid "YouTube or Vimeo link"
+msgstr ""
+
+msgid "or upload a video"
+msgstr ""
+
+msgid "MP4 or WebM, up to 200 MB."
+msgstr ""
+
+msgid "Optional WebVTT subtitles for an uploaded video."
+msgstr ""
+
+msgid "Video"
+msgstr ""
+
+msgid "A video without confirmed consent is never shown on the website."
+msgstr ""
+
+msgid "Add either a link or an uploaded file, not both."
+msgstr ""
+
+msgid "This does not look like a link to a single video."
+msgstr ""
+
+msgid "Facilities"
+msgstr ""
+
+msgid "Health education"
+msgstr ""
+
+msgid "Procedures"
+msgstr ""
+
+msgid "Events"
+msgstr ""
+
+msgid "caption (Kannada)"
+msgstr ""
+
+msgid "Lower numbers are shown first."
+msgstr ""
+
+msgid "Choose a photograph or a video"
+msgstr ""
+
+msgid "Choose either a photograph or a video."
+msgstr ""
+
+msgid "As the patient agreed to be named, such as initials or a first name."
+msgstr ""
+
+msgid "testimonial"
+msgstr ""
+
+msgid "English translation"
+msgstr ""
+
+msgid "Optional, for testimonials in another language."
+msgstr ""
+
+msgid "Also shows the testimonial on this procedure's page."
+msgstr ""
+
+msgid "Add the testimonial text, a video, or both."
+msgstr ""
+
+msgid "Add photographs and videos under Media library, then Gallery."
+msgstr ""
+
+msgid "photo and video gallery"
+msgstr ""
+
+msgid "Add testimonials under Media library, then Testimonials."
+msgstr ""
+
+msgid "patient testimonials"
+msgstr ""
+
+msgid "Confirm approval and consent before publishing."
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Gallery"
+msgstr ""
+
+msgid "Testimonials"
+msgstr ""
+
+msgid "Media library"
+msgstr ""
+
+msgid "how many to show"
+msgstr ""
+
+msgid "Banner"
+msgstr ""
+
+msgid "Contact and social media"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Statement (vision or mission)"
+msgstr ""
+
+msgid "Titled points"
+msgstr ""
+
+msgid "Optional notice above the menu on the homepage."
+msgstr ""
+
+msgid "main heading"
+msgstr ""
+
+msgid "introduction"
+msgstr ""
+
+msgid "button text"
+msgstr ""
+
+msgid "Top of the page"
+msgstr ""
+
+msgid "homepage"
+msgstr ""
+
+msgid "text page"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "Kannada"
+msgstr ""
+
+msgid "We could not find that page"
+msgstr ""
+
+msgid ""
+"It may have moved. Try the menu above, or start again from the homepage."
+msgstr ""
+
+msgid "Go to the homepage"
+msgstr ""
+
+msgid "Skip to content"
+msgstr ""
+
+msgid ""
+"Demonstration website. Names, contact details and images marked as samples "
+"are placeholders."
+msgstr ""
+
+msgid "This page is not available in Kannada yet, so it is shown in English."
+msgstr ""
+
+msgid "Breadcrumb"
+msgstr ""
+
+msgid "Qualifications"
+msgstr ""
+
+msgid "Experience"
+msgstr ""
+
+#, python-format
+msgid "%(years)s year"
+msgid_plural "%(years)s years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Languages"
+msgstr ""
+
+msgid "Request an appointment"
+msgstr ""
+
+msgid "About the doctor"
+msgstr ""
+
+msgid "Related services"
+msgstr ""
+
+msgid "Specialities"
+msgstr ""
+
+msgid "Filter by speciality"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "No doctors are listed for this speciality yet."
+msgstr ""
+
+msgid "Manufacturer"
+msgstr ""
+
+msgid "Model"
+msgstr ""
+
+msgid "Doctors"
+msgstr ""
+
+msgid "Speciality"
+msgstr ""
+
+msgid "Nothing has been published here yet."
+msgstr ""
+
+msgid "How to prepare"
+msgstr ""
+
+msgid "Recovery and aftercare"
+msgstr ""
+
+msgid ""
+"This page gives general information and does not replace advice from your "
+"doctor."
+msgstr ""
+
+msgid "What patients say"
+msgstr ""
+
+msgid "Services"
+msgstr ""
+
+msgid "Images"
+msgstr ""
+
+msgid "Educational video"
+msgstr ""
+
+msgid ""
+"Published for education with patient consent. Identifying details have been "
+"removed. It does not replace advice from your doctor."
+msgstr ""
+
+msgid "Search cases"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "All categories"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+#, python-format
+msgid "%(total)s case found."
+msgid_plural "%(total)s cases found."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Clear search"
+msgstr ""
+
+msgid "Cases will be added soon."
+msgstr ""
+
+msgid ""
+"QR codes are created from the links above. Save your changes first, then "
+"download:"
+msgstr ""
+
+msgid "No links yet."
+msgstr ""
+
+msgid ""
+"Please do not send medical history or reports here. You can discuss these "
+"privately with your doctor."
+msgstr ""
+
+msgid "Send request"
+msgstr ""
+
+msgid "Prefer to talk to us?"
+msgstr ""
+
+msgid "Message us on WhatsApp"
+msgstr ""
+
+msgid "Send an enquiry"
+msgstr ""
+
+msgid ""
+"Please do not include medical details. This form is not for emergencies."
+msgstr ""
+
+msgid "Send enquiry"
+msgstr ""
+
+msgid "Find us"
+msgstr ""
+
+msgid "Map showing the hospital"
+msgstr ""
+
+msgid "Show Google map"
+msgstr ""
+
+msgid "Scan to connect"
+msgstr ""
+
+#, python-format
+msgid "QR code for %(name)s"
+msgstr ""
+
+#, python-format
+msgid ""
+"I have read the <a class=\"link\" href=\"%(url)s\">privacy policy</a> and "
+"agree to be contacted about this request."
+msgstr ""
+
+msgid "Please check the highlighted answers."
+msgstr ""
+
+msgid "Thank you. We have received your request."
+msgstr ""
+
+msgid "Your reference"
+msgstr ""
+
+msgid "Would you like to speak to a doctor?"
+msgstr ""
+
+msgid "Book appointment"
+msgstr ""
+
+msgid "Appointments and enquiries"
+msgstr ""
+
+msgid "Emergency"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "Get directions"
+msgstr ""
+
+#, python-format
+msgid "%(name)s, home"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Main"
+msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Quick contact"
+msgstr ""
+
+msgid "Call"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Sample content"
+msgstr ""
+
+msgid "Read in English"
+msgstr ""
+
+msgid "Download video"
+msgstr ""
+
+msgid "Play video"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "View larger"
+msgstr ""
+
+msgid "Photographs and videos will be added soon."
+msgstr ""
+
+msgid "Photograph"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Filter by language"
+msgstr ""
+
+msgid "Testimonials will be added soon."
+msgstr ""
+
+msgid "Follow us"
+msgstr ""
+
+msgid "All doctors"
+msgstr ""
+
+msgid "All services"
+msgstr ""
+
+msgid "All testimonials"
+msgstr ""
+
+msgid "Meet our doctors"
+msgstr ""
+
+msgid "What do you need help with?"
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Pause animation"
+msgstr ""
+
+msgid "Play animation"
+msgstr ""

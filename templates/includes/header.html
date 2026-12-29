@@ -1,0 +1,35 @@
+{% load i18n site_tags %}
+<header class="no-print sticky top-0 z-40 border-b border-line bg-white">
+  <div class="mx-auto flex min-h-19 w-full max-w-[88rem] flex-wrap items-center gap-x-4 px-5 sm:px-8">
+    <a href="{% if LANGUAGE_CODE == 'kn' %}/kn/{% else %}/{% endif %}" class="py-2 text-ink no-underline" aria-label="{% blocktrans with name=hospital.name %}{{ name }}, home{% endblocktrans %}">{% include "includes/logo.html" %}</a>
+
+    <div class="ml-auto flex items-center gap-2 min-[72rem]:order-3 min-[72rem]:ml-0">
+      <nav aria-label="{% trans 'Language' %}" class="flex">
+        {% for language in languages %}
+          {% if not language.active %}<a class="nav-link" lang="{{ language.code }}" hreflang="{{ language.code }}" href="{{ language.url }}">{{ language.name }}</a>{% endif %}
+        {% endfor %}
+      </nav>
+      {% with booking=menu.by_kind.AppointmentPage %}{% if booking %}<a href="{{ booking.url }}" class="btn btn-primary max-sm:hidden">{% trans "Book appointment" %}</a>{% endif %}{% endwith %}
+      <button type="button" data-menu-button aria-expanded="false" aria-controls="site-menu" class="flex size-12 cursor-pointer items-center justify-center rounded-full border border-line min-[72rem]:hidden">
+        {% icon "menu" "size-6" %}<span class="sr-only">{% trans "Menu" %}</span>
+      </button>
+    </div>
+
+    <nav id="site-menu" aria-label="{% trans 'Main' %}" class="site-menu w-full pb-6 max-[72rem]:max-h-[75vh] max-[72rem]:overflow-y-auto min-[72rem]:ml-auto min-[72rem]:w-auto min-[72rem]:pb-0">
+      <ul class="flex flex-col min-[72rem]:flex-row min-[72rem]:items-center">
+        {% for entry in menu.entries %}
+          {% if entry.children %}
+            <li class="has-submenu relative">
+              <button type="button" class="nav-link w-full cursor-pointer max-[72rem]:justify-between {% if entry.active %}is-active{% endif %}" aria-expanded="false" aria-controls="submenu-{{ forloop.counter }}">{{ entry.title }} {% icon "chevron" "size-4" %}</button>
+              <ul id="submenu-{{ forloop.counter }}" class="submenu max-[72rem]:pl-4">
+                {% for item in entry.children %}<li><a class="nav-link" href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a></li>{% endfor %}
+              </ul>
+            </li>
+          {% elif entry.kind != "AppointmentPage" %}
+            <li><a class="nav-link {% if entry.active %}is-active{% endif %}" href="{{ entry.url }}"{% if entry.url == request.path %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
