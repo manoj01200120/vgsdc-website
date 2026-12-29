@@ -3,8 +3,8 @@
   <div class="shell">
     <div class="flex flex-wrap items-end justify-between gap-6">{% include "pages/blocks/_head.html" %}
       {% if menu.by_kind.ServiceIndexPage %}<a class="link-arrow" href="{{ menu.by_kind.ServiceIndexPage.url }}">{% trans "All services" %} {% icon "arrow" %}</a>{% endif %}</div>
-    <ul class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-      {% for item in items %}<li class="rise">{% include "care/includes/entry_card.html" %}</li>{% endfor %}
+    <ul data-reveal-each class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {% for item in items %}<li>{% include "care/includes/entry_card.html" %}</li>{% endfor %}
     </ul>
   </div>
 </section>{% endif %}

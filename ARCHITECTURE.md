@@ -73,6 +73,10 @@ the wave position between pages. Without JavaScript or WebGL, `.waves` in `app.c
 Text sits on `.veil`, `.veil-tint` or `.veil-ink`, which let the waves show through. The shader lightens
 dark CMS colours. Do not put muted or link-coloured text straight on the waves.
 
+`motion.js` reveals content on scroll. Mark an element with `data-reveal` (or `="left"`, `"right"`,
+`"image"`), or a list with `data-reveal-each`. Do not mark forms people are filling in or long articles.
+Page cross-fades and hover effects are CSS only. All of it is off for people who prefer reduced motion.
+
 ## Security
 
 | Concern | Measure |

@@ -2,10 +2,10 @@
 <section class="section veil-tint">
   <div class="shell">
     {% include "pages/blocks/_head.html" %}
-    <ul class="mt-10 grid border-t border-line lg:grid-cols-2 lg:gap-x-16">
+    <ul data-reveal-each class="mt-10 grid border-t border-line lg:grid-cols-2 lg:gap-x-16">
       {% for item in items %}<li class="border-b border-line"><a href="{% pageurl item %}" class="group flex items-start justify-between gap-6 py-7 text-ink no-underline">
         <span><span class="block font-heading text-2xl leading-snug font-semibold transition-colors group-hover:text-primary sm:text-[1.65rem]">{{ item.title }}</span><span class="mt-2 block max-w-md text-muted">{{ item.summary }}</span></span>
-        <span class="mt-1 flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-primary transition-colors duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white">{% icon "arrow" %}</span>
+        <span class="mt-1 flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-primary transition duration-300 motion-safe:group-hover:translate-x-1 group-hover:border-primary group-hover:bg-primary group-hover:text-white">{% icon "arrow" %}</span>
       </a></li>{% endfor %}
     </ul>
   </div>

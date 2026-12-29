@@ -6,9 +6,9 @@
 <section class="border-b border-line">
   <div class="shell flex min-h-[44rem] flex-col justify-between pt-14 pb-8 sm:pt-20 lg:min-h-[min(48rem,calc(100svh-7rem))] lg:pt-24">
     <div class="max-w-2xl">
-      <h1 class="h-display">{{ page.hero_title }}</h1>
-      {% if page.hero_text %}<p class="lede mt-6 max-w-xl text-ink">{{ page.hero_text }}</p>{% endif %}
-      <div class="mt-8 flex flex-wrap gap-3">
+      <h1 data-reveal class="h-display">{{ page.hero_title }}</h1>
+      {% if page.hero_text %}<p data-reveal class="lede mt-6 max-w-xl text-ink">{{ page.hero_text }}</p>{% endif %}
+      <div data-reveal class="mt-8 flex flex-wrap gap-3">
         {% with booking=menu.by_kind.AppointmentPage doctors=menu.by_kind.DoctorIndexPage %}
           {% if booking %}<a class="btn btn-primary" href="{{ booking.url }}">{% if page.hero_button_text %}{{ page.hero_button_text }}{% else %}{% trans "Book appointment" %}{% endif %}</a>{% endif %}
           {% if doctors %}<a class="btn btn-outline" href="{{ doctors.url }}">{% trans "Meet our doctors" %}</a>{% endif %}
@@ -17,7 +17,7 @@
     </div>
     <div class="mt-16 flex flex-wrap items-end gap-4">
       {% with booking=menu.by_kind.AppointmentPage %}{% if booking and hero_specialities %}
-      <form action="{{ booking.url }}" method="get" class="grid w-full gap-4 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-28px_rgb(11_37_80/0.55)] sm:grid-cols-[1.4fr_1fr_auto] sm:items-end sm:p-6 lg:max-w-3xl">
+      <form data-reveal action="{{ booking.url }}" method="get" class="grid w-full gap-4 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-28px_rgb(11_37_80/0.55)] sm:grid-cols-[1.4fr_1fr_auto] sm:items-end sm:p-6 lg:max-w-3xl">
         <div><label class="label" for="hero-speciality">{% trans "What do you need help with?" %}</label>
           <select class="field" id="hero-speciality" name="speciality">{% for item in hero_specialities %}<option value="{{ item.slug }}">{{ item.title }}</option>{% endfor %}</select></div>
         <div><label class="label" for="hero-date">{% trans "Preferred date" %}</label>

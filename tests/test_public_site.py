@@ -150,6 +150,12 @@ class SettingsTests(SiteTestCase):
             self.assertContains(response, "data-waves-toggle", count=1)
             self.assertContains(response, "js/hero.js", count=1)
 
+    def test_content_is_not_hidden_without_the_script(self):
+        page = self.client.get("/")
+        self.assertContains(page, "js/motion.js", count=1)
+        self.assertContains(page, "data-reveal-each")
+        self.assertNotContains(page, "reveal-wait")  # Only the script may add this.
+
     def test_animation_can_be_switched_off(self):
         HeroAnimationSettings.objects.update(enabled=False)
         response = self.client.get("/")

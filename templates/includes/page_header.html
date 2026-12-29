@@ -4,8 +4,8 @@
     {% with parent=page.get_parent %}{% if parent.depth > 2 %}
       <nav aria-label="{% trans 'Breadcrumb' %}" class="mb-5"><a class="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary" href="{% pageurl parent %}">{{ parent.title }}</a></nav>
     {% endif %}{% endwith %}
-    <h1 class="h-page max-w-3xl">{{ page.title }}</h1>
-    {% if page.summary %}<p class="lede mt-5 max-w-2xl">{{ page.summary }}</p>{% endif %}
+    <h1 data-reveal class="h-page max-w-3xl">{{ page.title }}</h1>
+    {% if page.summary %}<p data-reveal class="lede mt-5 max-w-2xl">{{ page.summary }}</p>{% endif %}
     {% if page.is_sample %}<p class="mt-5">{% include "includes/sample.html" with item=page %}</p>{% endif %}
     {% block actions %}{% endblock %}
   </div>

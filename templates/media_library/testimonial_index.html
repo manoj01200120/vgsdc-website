@@ -2,6 +2,6 @@
 {% block content %}{% include "includes/page_header.html" %}
 <div class="shell py-14 lg:py-20">
   {% if testimonial_languages|length > 1 %}<nav aria-label="{% trans 'Filter by language' %}" class="mb-12"><ul class="flex flex-wrap gap-2.5"><li><a class="chip" href="{% pageurl page %}"{% if not selected %} aria-current="true"{% endif %}>{% trans "All" %}</a></li>{% for value, label in testimonial_languages %}<li><a class="chip" lang="{{ value }}" href="?language={{ value }}"{% if selected == value %} aria-current="true"{% endif %}>{{ label }}</a></li>{% endfor %}</ul></nav>{% endif %}
-  {% if items %}<div class="grid gap-x-14 gap-y-14 md:grid-cols-2">{% for item in items %}{% include "includes/testimonial.html" %}{% endfor %}</div>{% include "includes/pagination.html" %}
+  {% if items %}<div data-reveal-each class="grid gap-x-14 gap-y-14 md:grid-cols-2">{% for item in items %}{% include "includes/testimonial.html" %}{% endfor %}</div>{% include "includes/pagination.html" %}
   {% else %}<p class="lede">{% trans "Testimonials will be added soon." %}</p>{% endif %}
 </div>{% include "includes/book_band.html" %}{% endblock %}

@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="{% url 'theme_css' %}?v={{ branding.updated_at|date:'U' }}-{{ hero_animation.updated_at|date:'U' }}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'js/site.js' %}" type="module"></script>
-  <script src="{% static 'js/hero.js' %}" type="module"></script>
+  <script src="{% static 'js/hero.js' %}" type="module" blocking="render"></script>
+  <script src="{% static 'js/motion.js' %}" type="module" blocking="render"></script>
 </head>
 <body class="pb-16 md:pb-0">
   {% include "includes/waves.html" %}

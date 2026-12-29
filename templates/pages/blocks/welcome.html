@@ -1,12 +1,12 @@
 {% load wagtailcore_tags wagtailimages_tags site_tags %}
 <section class="section veil">
   <div class="shell grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-24">
-    <div class="rise">
+    <div data-reveal="left">
       <h2 class="h-section">{{ self.heading }}</h2>
       {% if self.intro %}<p class="lede mt-5">{{ self.intro }}</p>{% endif %}
       <div class="prose-site mt-6 max-w-prose">{{ self.text }}</div>
       {% if self.link_page and self.link_text %}<a class="link-arrow mt-7" href="{% pageurl self.link_page.localized %}">{{ self.link_text }} {% icon "arrow" %}</a>{% endif %}
     </div>
-    {% if self.image %}<div class="p-6"><div class="ringed mx-auto w-full max-w-md">{% picture self.image format-{webp,jpeg} fill-{440x440,880x880} sizes="(min-width: 64rem) 28rem, 85vw" loading="lazy" %}</div></div>{% endif %}
+    {% if self.image %}<div data-reveal="right" class="p-6"><div class="ringed mx-auto w-full max-w-md">{% picture self.image format-{webp,jpeg} fill-{440x440,880x880} sizes="(min-width: 64rem) 28rem, 85vw" loading="lazy" %}</div></div>{% endif %}
   </div>
 </section>
