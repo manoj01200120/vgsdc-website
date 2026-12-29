@@ -1,0 +1,9 @@
+[Unit]
+Description=Publish and expire scheduled VGSDC content
+
+[Service]
+Type=oneshot
+User=vgsdc
+WorkingDirectory=/srv/vgsdc/app
+Environment=DJANGO_SETTINGS_MODULE=config.settings.production
+ExecStart=/srv/vgsdc/app/.venv/bin/python manage.py publish_scheduled

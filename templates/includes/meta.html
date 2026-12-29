@@ -1,4 +1,4 @@
-{% load static i18n wagtailcore_tags wagtailimages_tags site_tags %}{% with title=page.seo_title|default:page.title %}
+{% load static i18n wagtailcore_tags wagtailimages_tags site_tags %}{% firstof page.seo_title page.title as title %}
 <title>{% if title %}{{ title }} | {% endif %}{{ hospital|tr:"name" }}</title>
 {% if page.summary_text %}<meta name="description" content="{{ page.summary_text|truncatechars:300 }}">{% endif %}
 {% if not allow_indexing or not page %}<meta name="robots" content="noindex">{% endif %}
@@ -9,7 +9,7 @@
 {% endif %}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ hospital|tr:'name' }}">
-<meta property="og:title" content="{{ title|default:hospital.name }}">
+<meta property="og:title" content="{% firstof title hospital.name %}">
 {% if page.summary_text %}<meta property="og:description" content="{{ page.summary_text|truncatechars:300 }}">{% endif %}
 {% if page.pk %}<meta property="og:url" content="{{ page.full_url }}">{% endif %}
 <meta property="og:locale" content="{% if LANGUAGE_CODE == 'kn' %}kn_IN{% else %}en_IN{% endif %}">
@@ -22,4 +22,3 @@
 {% else %}<link rel="icon" href="{% static 'img/mark.svg' %}" type="image/svg+xml">{% endif %}
 <meta name="theme-color" content="{{ branding.colour_primary }}">
 {% structured_data %}
-{% endwith %}

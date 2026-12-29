@@ -1,0 +1,19 @@
+[Unit]
+Description=VGSDC website (Gunicorn)
+After=network.target postgresql.service
+
+[Service]
+User=vgsdc
+Group=www-data
+WorkingDirectory=/srv/vgsdc/app
+Environment=DJANGO_SETTINGS_MODULE=config.settings.production
+ExecStart=/srv/vgsdc/app/.venv/bin/gunicorn -c deploy/gunicorn.conf.py config.wsgi
+RuntimeDirectory=vgsdc
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

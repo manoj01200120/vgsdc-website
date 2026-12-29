@@ -24,9 +24,7 @@ def new_reference():
 class HandledRequest(models.Model):
     """Fields staff use to follow up on something a visitor sent."""
 
-    reference = models.CharField(
-        max_length=8, unique=True, default=new_reference, editable=False
-    )
+    reference = models.CharField(max_length=8, unique=True, default=new_reference, editable=False)
     language = models.CharField(
         _("website language"), max_length=5, choices=settings.LANGUAGES, default="en"
     )

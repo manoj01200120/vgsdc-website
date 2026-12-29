@@ -73,9 +73,7 @@ class AppointmentViewSet(RequestViewSet):
     ]
     export_filename = "appointment-requests"
     panels = [
-        MultiFieldPanel(
-            [FieldPanel("status"), FieldPanel("staff_notes")], heading=_("Follow-up")
-        ),
+        MultiFieldPanel([FieldPanel("status"), FieldPanel("staff_notes")], heading=_("Follow-up")),
         MultiFieldPanel(
             read_only(
                 "reference",
@@ -103,9 +101,7 @@ class EnquiryViewSet(RequestViewSet):
     list_filter = ["status", "topic", "created_at"]
     search_fields = ["name", "phone", "email", "reference"]
     panels = [
-        MultiFieldPanel(
-            [FieldPanel("status"), FieldPanel("staff_notes")], heading=_("Follow-up")
-        ),
+        MultiFieldPanel([FieldPanel("status"), FieldPanel("staff_notes")], heading=_("Follow-up")),
         MultiFieldPanel(
             read_only(
                 "reference",
@@ -159,6 +155,4 @@ def add_new_request_counts(request, summary_items):
     summary_items.append(
         NewRequestsItem(request, AppointmentRequest, "appointments", _("new appointment requests"))
     )
-    summary_items.append(
-        NewRequestsItem(request, ContactEnquiry, "enquiries", _("new enquiries"))
-    )
+    summary_items.append(NewRequestsItem(request, ContactEnquiry, "enquiries", _("new enquiries")))

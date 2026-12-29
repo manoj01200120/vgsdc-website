@@ -42,6 +42,8 @@ class PublicForm(forms.Form):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.label_suffix = ""
+        self.prepare()
+        # Reading self.errors validates the form, so this must come after prepare().
         for name, field in self.fields.items():
             field.widget.attrs["class"] = (
                 "check" if isinstance(field.widget, forms.CheckboxInput) else "field"
@@ -51,6 +53,9 @@ class PublicForm(forms.Form):
             if self.is_bound and name in self.errors:
                 field.widget.attrs["aria-invalid"] = "true"
                 field.widget.attrs["aria-describedby"] = f"id_{name}_error"
+
+    def prepare(self):
+        """Hook for choices and limits that validation depends on."""
 
     @property
     def is_spam(self):
@@ -95,9 +100,12 @@ class AppointmentForm(PublicForm):
     )
 
     def __init__(self, *args, page, **kwargs):
+        self.page = page
         super().__init__(*args, **kwargs)
-        self.fields["speciality"].queryset = in_same_language(SpecialityPage.objects, page)
-        self.fields["doctor"].queryset = in_same_language(DoctorPage.objects, page).filter(
+
+    def prepare(self):
+        self.fields["speciality"].queryset = in_same_language(SpecialityPage.objects, self.page)
+        self.fields["doctor"].queryset = in_same_language(DoctorPage.objects, self.page).filter(
             accepts_appointments=True
         )
         self.first_date = timezone.localdate()

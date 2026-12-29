@@ -16,9 +16,18 @@ from .models import BrandingSettings, HeroAnimationSettings, SocialSettings
 @cache_control(max_age=3600)
 def robots_txt(request):
     if settings.ALLOW_INDEXING:
-        lines = ["User-agent: *", "Allow: /", "", f"Sitemap: {request.build_absolute_uri('/sitemap.xml')}"]
+        lines = [
+            "User-agent: *",
+            "Allow: /",
+            "",
+            f"Sitemap: {request.build_absolute_uri('/sitemap.xml')}",
+        ]
     else:
-        lines = ["# Sample content: indexing is off until launch (ALLOW_INDEXING).", "User-agent: *", "Disallow: /"]
+        lines = [
+            "# Sample content: indexing is off until launch (ALLOW_INDEXING).",
+            "User-agent: *",
+            "Disallow: /",
+        ]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")
 
 

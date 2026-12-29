@@ -52,17 +52,17 @@ class ApprovalMixin(models.Model):
     class Meta:
         abstract = True
 
-    @property
-    def approval_error(self):
-        if not self.consent_confirmed:
-            return _("This cannot be published until approval and consent are confirmed.")
-        return None
-
     def save(self, *args, **kwargs):
         # Last line of defence, covering scheduled and bulk publishing as well as the editor.
         if self.live and self.approval_error:
             raise ValidationError(self.approval_error)
         super().save(*args, **kwargs)
+
+    @property
+    def approval_error(self):
+        if not self.consent_confirmed:
+            return _("This cannot be published until approval and consent are confirmed.")
+        return None
 
 
 class LiveQuerySet(models.QuerySet):

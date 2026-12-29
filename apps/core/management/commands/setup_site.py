@@ -1,4 +1,7 @@
+from urllib.parse import urlsplit
+
 from django.apps import apps
+from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from wagtail.models import Locale, Page, Site
@@ -28,7 +31,10 @@ class Command(BaseCommand):
         site = Site.objects.filter(is_default_site=True).first() or Site(is_default_site=True)
         site.root_page = home
         site.site_name = site.site_name or "VGSDC"
-        site.hostname = site.hostname or "localhost"
+        # Links in the sitemap, canonical tags and social previews use this address.
+        address = urlsplit(settings.WAGTAILADMIN_BASE_URL)
+        site.hostname = address.hostname
+        site.port = address.port or (443 if address.scheme == "https" else 80)
         site.save()
         for model in (HospitalSettings, BrandingSettings, HeroAnimationSettings, SocialSettings):
             model.for_site(site)

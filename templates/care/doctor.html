@@ -2,7 +2,7 @@
 {% block content %}
 <div class="relative overflow-hidden border-b border-line bg-soft">
   <div class="shell relative grid items-center gap-12 py-14 lg:grid-cols-[22rem_1fr] lg:gap-20 lg:py-20">
-    <div class="p-6"><div class="ringed mx-auto w-full max-w-72 lg:max-w-none">{% if page.image %}{% image page.image fill-720x720 format-webp loading="eager" %}{% endif %}</div></div>
+    <div class="p-6"><div class="ringed mx-auto w-full max-w-72 lg:max-w-none">{% if page.image %}{% image page.image fill-720x720 format-webp loading="eager" alt=page.title %}{% endif %}</div></div>
     <div>
       {% with parent=page.get_parent %}<nav aria-label="{% trans 'Breadcrumb' %}" class="mb-5"><a class="link" href="{% pageurl parent %}">{{ parent.title }}</a></nav>{% endwith %}
       <h1 class="h-page">{{ page.title }}</h1>

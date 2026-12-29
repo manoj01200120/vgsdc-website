@@ -39,7 +39,7 @@ class Command(BaseCommand):
             unused = [
                 image
                 for image in get_image_model().objects.filter(title__startswith=PREFIX)
-                if not image.get_usage().exists()
+                if not image.get_usage().count()
             ]
             for image in unused:
                 image.delete()

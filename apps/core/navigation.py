@@ -2,7 +2,7 @@ from django.conf import settings
 from django.core.cache import cache
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
-from wagtail.models import Locale, Page
+from wagtail.models import Locale
 
 from .models import MenuGroup
 
@@ -65,4 +65,10 @@ def build_menu(site, path):
             item["active"] = path.startswith(item["url"])
             entries.append(item)
     privacy = next((item["url"] for item in footer if "privacy" in item["url"]), "#")
-    return {"privacy_url": privacy, "entries": entries, "footer": footer, "by_kind": by_kind, "language": get_language()}
+    return {
+        "privacy_url": privacy,
+        "entries": entries,
+        "footer": footer,
+        "by_kind": by_kind,
+        "language": get_language(),
+    }

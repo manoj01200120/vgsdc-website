@@ -303,17 +303,13 @@ class DoctorPage(BasePage):
     )
     summary = models.TextField(max_length=300, blank=True)
     biography = RichTextField(blank=True, features=["bold", "italic", "ol", "ul", "link"])
-    languages = models.CharField(
-        _("languages spoken"), max_length=160, blank=True
-    )
+    languages = models.CharField(_("languages spoken"), max_length=160, blank=True)
     specialities = ParentalManyToManyField(SpecialityPage, blank=True, related_name="+")
     services = ParentalManyToManyField(
         ServicePage, verbose_name=_("related services"), blank=True, related_name="+"
     )
     is_featured = models.BooleanField(_("show on the homepage"), default=False)
-    accepts_appointments = models.BooleanField(
-        _("can be chosen for appointments"), default=True
-    )
+    accepts_appointments = models.BooleanField(_("can be chosen for appointments"), default=True)
 
     content_panels = BasePage.content_panels + [
         FieldPanel("image"),

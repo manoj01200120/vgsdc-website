@@ -1,0 +1,10 @@
+[Unit]
+Description=VGSDC nightly backup and session clean-up
+
+[Service]
+Type=oneshot
+User=vgsdc
+WorkingDirectory=/srv/vgsdc/app
+Environment=DJANGO_SETTINGS_MODULE=config.settings.production
+ExecStart=/srv/vgsdc/app/scripts/backup.sh /srv/vgsdc/backups
+ExecStart=/srv/vgsdc/app/.venv/bin/python manage.py clearsessions

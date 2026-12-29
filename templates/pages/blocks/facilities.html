@@ -4,7 +4,7 @@
     {% include "pages/blocks/_head.html" %}
     <ul class="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-6">
       {% for item in self.items %}<li class="rise {% if forloop.counter <= 2 %}md:col-span-3{% else %}md:col-span-2{% endif %}">
-        {% if item.image %}<div class="photo aspect-[3/2]">{% picture item.image format-{webp,jpeg} fill-{480x320,960x640} sizes="(min-width: 48rem) 38rem, 92vw" loading="lazy" %}</div>{% endif %}
+        {% if item.image %}<div class="photo aspect-[3/2]">{% picture item.image format-{webp,jpeg} fill-{480x320,960x640} sizes="(min-width: 48rem) 38rem, 92vw" loading="lazy" alt="" %}</div>{% endif %}
         <h3 class="h-item mt-5">{{ item.title }}</h3><p class="mt-2 text-muted">{{ item.text }}</p>
       </li>{% endfor %}
     </ul>

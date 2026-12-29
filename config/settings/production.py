@@ -28,4 +28,5 @@ SESSION_COOKIE_NAME = "__Host-sessionid"
 CSRF_COOKIE_SECURE = True
 CSRF_COOKIE_NAME = "__Host-csrftoken"
 # Subdomain and preload HSTS affect the whole domain, so they are opt-in decisions.
-SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
+# W019 asks for X-Frame-Options: DENY, but the CMS preview needs SAMEORIGIN.
+SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W019", "security.W021"]

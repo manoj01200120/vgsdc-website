@@ -103,7 +103,7 @@ class HospitalSettings(ClusterableModel, BaseSiteSetting):
         blank=True,
         validators=[HostValidator("www.google.com", path_prefix="/maps")],
         help_text=_(
-            "In Google Maps choose Share, then Embed a map. Paste only the address inside src=\"…\"."
+            'In Google Maps choose Share, then Embed a map. Paste only the address inside src="…".'
         ),
     )
     notification_email = models.EmailField(
@@ -182,6 +182,9 @@ class WorkingHours(Orderable, OpeningTimeBase):
                 name="working_hours_valid_times",
             )
         ]
+
+    def __str__(self):
+        return self.get_day_display()
 
 
 class FontChoice(models.TextChoices):
@@ -410,15 +413,11 @@ class SocialSettings(BaseSiteSetting):
         validators=[validate_phone],
         help_text=_("Include the country code, such as +91 98765 43210."),
     )
-    whatsapp_message = models.CharField(
-        _("WhatsApp opening message"), max_length=200, blank=True
-    )
+    whatsapp_message = models.CharField(_("WhatsApp opening message"), max_length=200, blank=True)
     whatsapp_message_kn = models.CharField(
         _("WhatsApp opening message (Kannada)"), max_length=200, blank=True
     )
-    show_qr_codes = models.BooleanField(
-        _("show QR codes on the contact page"), default=True
-    )
+    show_qr_codes = models.BooleanField(_("show QR codes on the contact page"), default=True)
 
     panels = [
         FieldPanel("instagram"),
@@ -511,9 +510,7 @@ class BasePage(Page):
             ],
             heading=_("Search engines and sharing"),
         ),
-        MultiFieldPanel(
-            [FieldPanel("show_in_menus"), FieldPanel("menu_group")], heading=_("Menu")
-        ),
+        MultiFieldPanel([FieldPanel("show_in_menus"), FieldPanel("menu_group")], heading=_("Menu")),
         FieldPanel("is_sample"),
     ]
 

@@ -249,9 +249,7 @@ class Command(BaseCommand):
     def add_cases(self):
         parent = self.index(CaseIndexPage)
         if not parent.disclaimer:
-            parent.disclaimer = (
-                "Cases are published for education. They do not replace advice from your own doctor."
-            )
+            parent.disclaimer = "Cases are published for education. They do not replace advice from your own doctor."
             parent.save_revision().publish()
         categories = {
             slug: CaseCategory.objects.get_or_create(
