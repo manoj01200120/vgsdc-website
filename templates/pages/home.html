@@ -16,7 +16,7 @@
         {% endwith %}
       </div>
     </div>
-    <div class="mt-72 flex flex-wrap items-end gap-4 lg:mt-16">
+    <div class="mt-60 flex flex-wrap items-end gap-4 lg:mt-16">
       {% with booking=menu.by_kind.AppointmentPage %}{% if booking and hero_specialities %}
       <form action="{{ booking.url }}" method="get" class="grid w-full gap-4 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-28px_rgb(11_37_80/0.55)] sm:grid-cols-[1.4fr_1fr_auto] sm:items-end sm:p-6 lg:max-w-3xl">
         <div><label class="label" for="hero-speciality">{% trans "What do you need help with?" %}</label>
@@ -26,7 +26,7 @@
         <button class="btn btn-primary min-h-13">{% trans "Continue" %}</button>
       </form>{% endif %}{% endwith %}
       {% if hero_animation.enabled %}
-      <button type="button" hidden data-hero-toggle class="btn btn-outline ml-auto">
+      <button type="button" hidden data-hero-toggle class="btn btn-outline absolute right-5 top-[31rem] sm:right-8 lg:top-6">
         <span data-when-playing class="flex items-center gap-2">{% icon "pause" %}{% trans "Pause animation" %}</span>
         <span data-when-paused hidden class="flex items-center gap-2">{% icon "play" %}{% trans "Play animation" %}</span>
       </button>{% endif %}

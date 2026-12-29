@@ -295,7 +295,9 @@ class Command(BaseCommand):
                     {
                         "heading": text["welcome"][0],
                         "text": text["welcome"][1],
-                        "image": images.placeholder("Welcome", position=(0.5, 0.5), rings=8),
+                        "image": images.placeholder(
+                            "Welcome", position=(0.5, 0.5), rings=8, centred=True
+                        ),
                         "link_text": text["welcome"][2],
                         "link_page": about,
                     },

@@ -146,7 +146,7 @@
     --n: var(--ring-count, 9);
     position: absolute; aspect-ratio: 1;
     width: clamp(34rem, 74vw, 74rem);
-    left: 50%; top: 62%;
+    left: 50%; top: 25rem;
     translate: -50% 0;
     perspective: 1500px;
     pointer-events: none;
@@ -179,7 +179,7 @@
   .hero-ring:nth-child(11) { --i: 11; } .hero-ring:nth-child(12) { --i: 12; }
 
   /* Keeps the text side of the rings pale enough to read over. */
-  .hero-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, white 38%, rgb(255 255 255 / 0.55) 66%, transparent); }
+  .hero-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, white 24rem, rgb(255 255 255 / 0.35) 33rem, transparent 40rem); }
   @media (width >= 64rem) { .hero-veil { background: linear-gradient(to right, white 22%, rgb(255 255 255 / 0.86) 42%, transparent 66%); } }
 }
 @keyframes ring-drift {

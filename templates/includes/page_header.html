@@ -1,6 +1,6 @@
 {% load i18n wagtailcore_tags %}
 <div class="relative overflow-hidden border-b border-line bg-soft">
-  <div class="still-rings -top-72 -right-72 w-[52rem]" aria-hidden="true"></div>
+  <div class="still-rings -top-60 -right-72 w-[32rem] sm:-top-72 sm:w-[52rem]" aria-hidden="true"></div>
   <div class="shell relative py-12 sm:py-16 lg:py-20">
     {% with parent=page.get_parent %}{% if parent.depth > 2 %}
       <nav aria-label="{% trans 'Breadcrumb' %}" class="mb-5"><a class="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary" href="{% pageurl parent %}">{{ parent.title }}</a></nav>

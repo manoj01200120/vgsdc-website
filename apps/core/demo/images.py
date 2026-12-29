@@ -33,12 +33,15 @@ def _rings(size, centre, radius, count, tone):
     return canvas
 
 
-def _label(canvas, text):
+def _label(canvas, text, centred=False):
     draw = ImageDraw.Draw(canvas)
     font = ImageFont.load_default(size=canvas.width // 42)
     left, top, right, bottom = draw.textbbox((0, 0), text, font=font)
     pad = canvas.width // 70
-    x, y = pad * 2, canvas.height - (bottom - top) - pad * 4
+    # High enough to survive cropping to wide and round frames.
+    x, y = pad * 2, round(canvas.height * 0.85)
+    if centred:
+        x, y = (canvas.width - right) // 2, round(canvas.height * 0.8)
     draw.rounded_rectangle(
         [x - pad, y - pad, x + right - left + pad, y + bottom - top + pad * 1.6],
         radius=pad,
@@ -47,11 +50,11 @@ def _label(canvas, text):
     draw.text((x, y - top), text, font=font, fill=INK)
 
 
-def placeholder(title, position=(0.7, 0.45), rings=7, tone=0.2):
+def placeholder(title, position=(0.7, 0.45), rings=7, tone=0.2, centred=False):
     size = (1500, 1000)
     centre = (size[0] * position[0], size[1] * position[1])
     canvas = _rings(size, centre, 900, rings, tone)
-    _label(canvas, f"Sample image: {title}")
+    _label(canvas, f"Sample image: {title}", centred)
     return _save(title, canvas)
 
 
