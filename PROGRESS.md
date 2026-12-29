@@ -19,7 +19,7 @@ Last updated: 29 December 2026. Status: complete and tested locally. Not deploye
 
 ## How it was tested
 
-- Automated tests: `python manage.py test`, @@COUNT@@ tests passing. They cover every public page and internal link, both languages, forms, uploads, roles, two-factor sign-in, lockout, CMS create, edit, preview, publish, unpublish and delete, consent rules and production settings.
+- Automated tests: `python manage.py test`, 87 tests passing. They cover every public page and internal link, both languages, forms, uploads, roles, two-factor sign-in, lockout, CMS create, edit, preview, publish, unpublish and delete, consent rules and production settings.
 - Chromium: 25 pages at 390, 820 and 1440 pixels wide, with no console errors, sideways scrolling or broken images.
 - Chromium, by script: sign-in with a second factor, all settings screens, editing and publishing a doctor, both forms, menus, gallery viewer, video and animation pause.
 - Production settings behind Nginx with HTTPS, using a temporary certificate.
