@@ -64,9 +64,14 @@ Constraints and indexes are declared in each model's `Meta`, so PostgreSQL enfor
 `app.css` reads those variables, so utilities such as `bg-primary` follow the CMS. The link carries a
 version from the settings' save time, so browsers cache it for a year and still update at once.
 
-The hero is a stack of circular `<span>` elements. CSS animates only `transform`, with each ring a little
-out of step with its neighbour. `hero.js` handles pausing, reduced motion, pausing when off screen or in
-a hidden tab, and the pointer tilt. Without JavaScript the rings are a still picture.
+The wave background is on every public page. `templates/includes/waves.html` holds a fixed canvas and
+passes the CMS values as `data-` attributes. `hero.js` paints it with one WebGL shader: rings are born in
+the middle and travel outward while a swell raises and lowers them, and the loop closes after nine swells.
+The script also handles pausing, reduced motion, hidden tabs, the pointer tilt and slow devices. It keeps
+the wave position between pages. Without JavaScript or WebGL, `.waves` in `app.css` shows still rings.
+
+Text sits on `.veil`, `.veil-tint` or `.veil-ink`, which let the waves show through. The shader lightens
+dark CMS colours. Do not put muted or link-coloured text straight on the waves.
 
 ## Security
 

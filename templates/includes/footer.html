@@ -1,7 +1,6 @@
 {% load i18n site_tags %}
-<footer class="on-dark relative overflow-hidden bg-ink text-white">
-  <div class="still-rings -bottom-1/2 -left-40 w-[46rem] opacity-25" aria-hidden="true"></div>
-  <div class="shell relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.25fr] lg:py-20">
+<footer class="on-dark veil-ink text-white">
+  <div class="shell grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.25fr] lg:py-20">
     <div>
       {% include "includes/logo.html" with dark=True %}
       <p class="mt-5 max-w-sm text-white/80">{{ hospital|tr:"footer_text" }}</p>
@@ -22,7 +21,7 @@
       </div>
     </div>
   </div>
-  <div class="relative border-t border-white/15">
+  <div class="border-t border-white/15">
     <div class="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-5 text-white/75">
       <p>© {% now "Y" %} {{ hospital|tr:"name" }}</p>
       <ul class="flex flex-wrap gap-x-6">

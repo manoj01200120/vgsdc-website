@@ -326,7 +326,7 @@ class BrandingSettings(BaseSiteSetting):
 
 @register_setting(icon="radio-full", order=120)
 class HeroAnimationSettings(BaseSiteSetting):
-    """Controls the concentric rings behind the homepage introduction."""
+    """Controls the concentric waves behind every public page."""
 
     enabled = models.BooleanField(
         _("animate the background"),
@@ -371,16 +371,25 @@ class HeroAnimationSettings(BaseSiteSetting):
     panels = [
         FieldPanel("enabled"),
         FieldPanel("follow_pointer"),
-        FieldPanel("ring_count"),
-        FieldPanel("cycle_seconds"),
-        FieldPanel("travel"),
+        FieldPanel(
+            "ring_count", help_text=_("4 to 12, counted from corner to corner of the screen.")
+        ),
+        FieldPanel(
+            "cycle_seconds",
+            heading=_("seconds per wave"),
+            help_text=_("6 to 40. Higher is slower and calmer."),
+        ),
+        FieldPanel(
+            "travel", heading=_("wave height"), help_text=_("0 to 100. At 0 the surface is flat.")
+        ),
         FieldPanel("shadow"),
-        FieldPanel("colour_outer", widget=ColourInput),
-        FieldPanel("colour_inner", widget=ColourInput),
+        FieldPanel("colour_outer", heading=_("surface colour"), widget=ColourInput),
+        FieldPanel("colour_inner", heading=_("shadow colour"), widget=ColourInput),
         HelpPanel(
             _(
-                "Visitors can always pause the movement, and it starts paused for people who "
-                "ask their device for reduced motion."
+                "The waves appear behind every public page. Very dark colours are lightened so "
+                "that text stays readable. Visitors can always pause the movement, and it starts "
+                "paused for people who ask their device for reduced motion."
             )
         ),
     ]
@@ -392,10 +401,6 @@ class HeroAnimationSettings(BaseSiteSetting):
                 condition=models.Q(ring_count__range=(4, 12)), name="hero_ring_count_range"
             )
         ]
-
-    @property
-    def rings(self):
-        return range(self.ring_count)
 
 
 @register_setting(icon="link-external", order=130)

@@ -7,7 +7,7 @@ A summary of the client brief, and where each part is implemented. For open item
 | --- | --- | --- |
 | 1 | Django, Wagtail, PostgreSQL, Tailwind CSS, Gunicorn and Nginx | `requirements.txt`, `config/`, `deploy/` |
 | 2 | Responsive blue and white design, easy to recolour | `assets/css/app.css`, CMS: Settings > Branding |
-| 3 | Animated concentric 3D hero with pause and reduced-motion support | `static/js/hero.js`, `app.css`, CMS: Settings > Homepage animation |
+| 3 | Full-screen concentric 3D wave background on every page, with pause and reduced-motion support | `static/js/hero.js`, `templates/includes/waves.html`, `app.css`, CMS: Settings > Homepage animation |
 | 4 | Fourteen public pages | `apps/pages`, `apps/care`, `apps/media_library`, `apps/cases`, `apps/engagement` |
 | 5 | Full content management at `/admin/`, not linked from the website | Wagtail, `wagtail_hooks.py` in each app |
 | 6 | Doctor profiles | `apps/care/models.py`: `DoctorPage`, `ConsultationTiming` |

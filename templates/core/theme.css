@@ -6,9 +6,6 @@
   --brand-heading-font: {{ branding.heading_stack }};
   --brand-body-font: {{ branding.body_stack }};
   --ring-count: {{ animation.ring_count }};
-  --ring-cycle: {{ animation.cycle_seconds }}s;
-  --ring-travel: calc({{ animation.travel }} / 100);
-  --ring-shadow: calc({{ animation.shadow }} / 100);
   --ring-outer: {{ animation.colour_outer }};
   --ring-inner: {{ animation.colour_inner }};
 }

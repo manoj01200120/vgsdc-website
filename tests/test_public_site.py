@@ -55,7 +55,7 @@ class PageTests(SiteTestCase):
     def test_homepage_sections(self):
         response = self.client.get("/")
         for text in [
-            "data-hero", "Welcome to VGSDC", "Pregnancy and Childbirth", "Antenatal Care",
+            "data-waves", "Welcome to VGSDC", "Pregnancy and Childbirth", "Antenatal Care",
             "Sample Doctor One", "Consultation rooms", "Sample patient A", "Book appointment",
             "tel:+910000000000", "https://wa.me/910000000000", "https://www.instagram.com/",
             "Pause animation",
@@ -138,12 +138,23 @@ class SettingsTests(SiteTestCase):
         css = self.client.get("/theme.css")
         self.assertEqual(css["Content-Type"], "text/css")
         self.assertContains(css, "--brand-primary: #104E8B;")
-        self.assertContains(css, "--ring-cycle: 20s;")
-        self.assertContains(self.client.get("/"), 'class="hero-ring"', count=6)
+        self.assertContains(css, "--ring-count: 6;")
+        page = self.client.get("/")
+        self.assertContains(page, 'data-rings="6"')
+        self.assertContains(page, 'data-seconds="20"')
+
+    def test_waves_and_pause_button_are_on_every_page(self):
+        for url in ("/", "/about/", "/doctors/", "/contact/", "/kn/", "/kn/book-appointment/"):
+            response = self.client.get(url)
+            self.assertContains(response, "data-waves ", count=1)
+            self.assertContains(response, "data-waves-toggle", count=1)
+            self.assertContains(response, "js/hero.js", count=1)
 
     def test_animation_can_be_switched_off(self):
         HeroAnimationSettings.objects.update(enabled=False)
-        self.assertNotContains(self.client.get("/"), "data-hero-toggle")
+        response = self.client.get("/")
+        self.assertContains(response, "data-waves ")  # Still shown, as a still picture.
+        self.assertNotContains(response, "data-waves-toggle")
 
     def test_only_configured_networks_are_shown(self):
         SocialSettings.objects.update(facebook="", whatsapp_number="")

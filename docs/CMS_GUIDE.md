@@ -19,7 +19,7 @@ The technical owner has a separate superuser account.
 | --- | --- |
 | Name, phone, address, hours, map, sample notice | Settings > Hospital information |
 | Logo, colours, fonts | Settings > Branding |
-| Homepage rings | Settings > Homepage animation |
+| Moving wave background (all pages) | Settings > Homepage animation |
 | Social links, WhatsApp, QR codes for print | Settings > Social media |
 | Homepage text, sections and banners | Pages > Home > Edit |
 | Doctors, specialities, services, procedures, equipment | Pages > Home, then the matching list page |

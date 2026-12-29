@@ -1,0 +1,7 @@
+{% load i18n site_tags %}{# The animated background of every page. Its values come from Settings > Homepage animation. #}
+<div data-waves class="waves" aria-hidden="true" data-rings="{{ hero_animation.ring_count }}" data-seconds="{{ hero_animation.cycle_seconds }}" data-travel="{{ hero_animation.travel }}" data-shadow="{{ hero_animation.shadow }}" data-surface="{{ hero_animation.colour_outer }}" data-shade="{{ hero_animation.colour_inner }}" data-follow-pointer="{{ hero_animation.follow_pointer|yesno:'true,false' }}"><canvas></canvas></div>
+{# On phones the button is the last item of the bar in quick_actions.html. #}
+{% if hero_animation.enabled %}<button type="button" hidden data-waves-toggle class="no-print fixed right-0 bottom-0 z-40 flex h-15 w-13 cursor-pointer items-center justify-center border-l border-line bg-white text-ink transition-colors hover:text-primary md:right-6 md:bottom-23 md:size-12 md:rounded-full md:border md:shadow-lg md:hover:border-primary">
+  <span data-when-playing>{% icon "pause" %}<span class="sr-only">{% trans "Pause animation" %}</span></span>
+  <span data-when-paused hidden>{% icon "play" %}<span class="sr-only">{% trans "Play animation" %}</span></span>
+</button>{% endif %}

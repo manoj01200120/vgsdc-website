@@ -1,10 +1,9 @@
-{% extends "base.html" %}{% load static i18n wagtailcore_tags site_tags %}
-{% block scripts %}<script src="{% static 'js/hero.js' %}" type="module"></script>{% endblock %}
+{% extends "base.html" %}{% load i18n wagtailcore_tags site_tags %}
+{# Each section has its own veil, so the opening shows the waves at full strength. #}
+{% block surface %}{% endblock %}
 {% block content %}
 {% if page.announcement %}<p class="bg-tint px-5 py-2.5 text-center font-medium">{{ page.announcement }}</p>{% endif %}
-<section data-hero data-follow-pointer="{{ hero_animation.follow_pointer|yesno:'true,false' }}" class="relative isolate overflow-hidden border-b border-line">
-  <div class="hero-rings -z-20" aria-hidden="true"><div class="hero-rings__stage">{% for ring in hero_animation.rings %}<span class="hero-ring"></span>{% endfor %}</div></div>
-  <div class="hero-veil -z-10" aria-hidden="true"></div>
+<section class="border-b border-line">
   <div class="shell flex min-h-[44rem] flex-col justify-between pt-14 pb-8 sm:pt-20 lg:min-h-[min(48rem,calc(100svh-7rem))] lg:pt-24">
     <div class="max-w-2xl">
       <h1 class="h-display">{{ page.hero_title }}</h1>
@@ -16,7 +15,7 @@
         {% endwith %}
       </div>
     </div>
-    <div class="mt-60 flex flex-wrap items-end gap-4 lg:mt-16">
+    <div class="mt-16 flex flex-wrap items-end gap-4">
       {% with booking=menu.by_kind.AppointmentPage %}{% if booking and hero_specialities %}
       <form action="{{ booking.url }}" method="get" class="grid w-full gap-4 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-28px_rgb(11_37_80/0.55)] sm:grid-cols-[1.4fr_1fr_auto] sm:items-end sm:p-6 lg:max-w-3xl">
         <div><label class="label" for="hero-speciality">{% trans "What do you need help with?" %}</label>
@@ -25,11 +24,6 @@
           <input class="field" id="hero-date" type="date" name="preferred_date" min="{% now 'Y-m-d' %}"></div>
         <button class="btn btn-primary min-h-13">{% trans "Continue" %}</button>
       </form>{% endif %}{% endwith %}
-      {% if hero_animation.enabled %}
-      <button type="button" hidden data-hero-toggle class="btn btn-outline absolute right-5 top-[31rem] sm:right-8 lg:top-6">
-        <span data-when-playing class="flex items-center gap-2">{% icon "pause" %}{% trans "Pause animation" %}</span>
-        <span data-when-paused hidden class="flex items-center gap-2">{% icon "play" %}{% trans "Play animation" %}</span>
-      </button>{% endif %}
     </div>
   </div>
 </section>
