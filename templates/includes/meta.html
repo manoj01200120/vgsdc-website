@@ -1,4 +1,4 @@
-{% load static i18n wagtailcore_tags wagtailimages_tags site_tags %}{% firstof page.seo_title page.title as title %}
+{% load static i18n wagtailcore_tags site_tags %}{% firstof page.seo_title page.title as title %}
 <title>{% if title %}{{ title }} | {% endif %}{{ hospital|tr:"name" }}</title>
 {% if page.summary_text %}<meta name="description" content="{{ page.summary_text|truncatechars:300 }}">{% endif %}
 {% if not allow_indexing or not page %}<meta name="robots" content="noindex">{% endif %}
@@ -13,12 +13,13 @@
 {% if page.summary_text %}<meta property="og:description" content="{{ page.summary_text|truncatechars:300 }}">{% endif %}
 {% if page.pk %}<meta property="og:url" content="{{ page.full_url }}">{% endif %}
 <meta property="og:locale" content="{% if LANGUAGE_CODE == 'kn' %}kn_IN{% else %}en_IN{% endif %}">
-{% if page.social_image %}{% image page.social_image fill-1200x630 format-jpeg as share %}
-{% elif page.image %}{% image page.image fill-1200x630 format-jpeg as share %}
-{% elif branding.default_social_image %}{% image branding.default_social_image fill-1200x630 format-jpeg as share %}{% endif %}
+{% if page.social_image %}{% placed_image page.social_image "share" format="jpeg" as share %}
+{% elif page.hero_image %}{% placed_image page.hero_image "share" format="jpeg" as share %}
+{% elif page.image %}{% placed_image page.image "share" format="jpeg" as share %}
+{% elif branding.default_social_image %}{% placed_image branding.default_social_image "share" format="jpeg" as share %}{% endif %}
 {% if share %}<meta property="og:image" content="{% absolute share.url %}">
 <meta name="twitter:card" content="summary_large_image">{% else %}<meta name="twitter:card" content="summary">{% endif %}
-{% if branding.favicon %}{% image branding.favicon fill-192x192 format-png as favicon %}<link rel="icon" href="{{ favicon.url }}">
+{% if branding.favicon %}{% placed_image branding.favicon "favicon" format="png" as favicon %}<link rel="icon" href="{{ favicon.url }}">
 {% else %}<link rel="icon" href="{% static 'img/mark.svg' %}" type="image/svg+xml">{% endif %}
 <meta name="theme-color" content="{{ branding.colour_primary }}">
 {% structured_data %}

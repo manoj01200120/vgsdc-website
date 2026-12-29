@@ -18,6 +18,7 @@ from wagtail.admin.panels import (
 from wagtail.models import DraftStateMixin, PreviewableMixin, RevisionMixin
 from wagtail.search import index
 
+from apps.core.image_crops import CropImageChooser
 from apps.core.models import BasePage
 from apps.core.validators import HostValidator, UploadValidator
 
@@ -138,7 +139,7 @@ class Video(index.Indexed, models.Model):
         MultiFieldPanel(
             [FieldPanel("url"), FieldPanel("file"), FieldPanel("captions")], heading=_("Video")
         ),
-        FieldPanel("poster"),
+        FieldPanel("poster", widget=CropImageChooser("video-cover")),
         FieldPanel("language"),
         FieldPanel("consent_confirmed"),
         HelpPanel(_("A video without confirmed consent is never shown on the website.")),
@@ -212,7 +213,8 @@ class GalleryItem(ApprovalMixin, PreviewableMixin, DraftStateMixin, RevisionMixi
         FieldPanel("caption"),
         FieldPanel("caption_kn"),
         MultiFieldPanel(
-            [FieldPanel("image"), FieldPanel("video")], heading=_("Choose a photograph or a video")
+            [FieldPanel("image", widget=CropImageChooser("gallery")), FieldPanel("video")],
+            heading=_("Choose a photograph or a video"),
         ),
         FieldPanel("category"),
         FieldPanel("sort_order"),

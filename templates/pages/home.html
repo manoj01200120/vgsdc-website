@@ -5,6 +5,7 @@
 {% if page.announcement %}<p class="bg-tint px-5 py-2.5 text-center font-medium">{{ page.announcement }}</p>{% endif %}
 <section class="border-b border-line">
   <div class="shell flex min-h-[44rem] flex-col justify-between pt-14 pb-8 sm:pt-20 lg:min-h-[min(48rem,calc(100svh-7rem))] lg:pt-24">
+    {% if page.hero_image %}<div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">{% endif %}
     <div class="max-w-2xl">
       <h1 data-reveal class="h-display">{{ page.hero_title }}</h1>
       {% if page.hero_text %}<p data-reveal class="lede mt-6 max-w-xl text-ink">{{ page.hero_text }}</p>{% endif %}
@@ -15,6 +16,8 @@
         {% endwith %}
       </div>
     </div>
+    {% if page.hero_image %}<div data-reveal="image" class="photo aspect-video">{% placed_picture page.hero_image "hero" sizes="(min-width: 78rem) 35rem, (min-width: 64rem) 45vw, 92vw" loading="eager" %}</div>
+    </div>{% endif %}
     <div class="mt-16 flex flex-wrap items-end gap-4">
       {% with booking=menu.by_kind.AppointmentPage %}{% if booking and hero_specialities %}
       <form data-reveal action="{{ booking.url }}" method="get" class="grid w-full gap-4 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-28px_rgb(11_37_80/0.55)] sm:grid-cols-[1.4fr_1fr_auto] sm:items-end sm:p-6 lg:max-w-3xl">

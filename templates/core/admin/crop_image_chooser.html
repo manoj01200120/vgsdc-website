@@ -1,0 +1,3 @@
+{% extends "wagtailimages/widgets/image_chooser.html" %}{% load wagtailadmin_tags i18n %}
+{% block chosen_state_view %}{{ block.super }}
+<button type="button" class="button button-small button-secondary" data-crop-open data-crop-url="{% url 'image_crops' 0 %}" data-crop-placements="{{ placements }}">{% icon name="cut" %}{% trans "Crop" %}</button>{% endblock %}

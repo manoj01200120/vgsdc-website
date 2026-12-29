@@ -1,0 +1,10 @@
+{% extends "wagtailimages/images/edit.html" %}{% load static wagtailadmin_tags i18n %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'vendor/cropper.min.css' %}"><link rel="stylesheet" href="{% static 'css/image-crop.css' %}">{% endblock %}
+{% block extra_js %}{{ block.super }}<script src="{% static 'vendor/cropper.min.js' %}"></script><script src="{% static 'js/image-crop.js' %}"></script>{% endblock %}
+{% block form_content %}
+<div class="crop-entry">
+  <h2 class="w-label-3">{% trans "Crop for the website" %}</h2>
+  <p>{% trans "Choose which part of this image is shown in each place. The uploaded file is not changed." %}</p>
+  <button type="button" class="button button-secondary" data-crop-open data-crop-url="{% url 'image_crops' image.pk %}">{% icon name="cut" %}{% trans "Open the crop editor" %}</button>
+</div>
+{{ block.super }}{% endblock %}

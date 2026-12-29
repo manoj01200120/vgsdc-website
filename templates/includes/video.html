@@ -1,7 +1,7 @@
-{% load i18n wagtailimages_tags site_tags %}{% if video and video.consent_confirmed %}
+{% load i18n site_tags %}{% if video and video.consent_confirmed %}
 <div class="relative aspect-video overflow-hidden rounded-2xl bg-ink">
   {% if video.file %}
-    {% image video.poster width-1200 format-webp as poster %}
+    {% placed_image video.poster "video-cover" as poster %}
     <video controls preload="none" playsinline class="absolute inset-0 size-full"{% if video.poster %} poster="{{ poster.url }}"{% endif %} lang="{{ video.language }}">
       <source src="{{ video.file.url }}">
       {% if video.captions %}<track kind="captions" src="{{ video.captions.url }}" srclang="{{ video.language }}" label="{{ video.get_language_display }}" default>{% endif %}
@@ -9,7 +9,7 @@
     </video>
   {% else %}
     <button type="button" data-embed="{{ video.embed_url }}" data-embed-title="{{ video|tr:'title' }}" class="on-dark group absolute inset-0 flex size-full cursor-pointer items-end text-left text-white">
-      {% if video.poster %}{% image video.poster fill-1200x675 format-webp class="absolute inset-0 size-full object-cover opacity-70" alt="" %}{% endif %}
+      {% if video.poster %}{% placed_picture video.poster "video-cover" class="absolute inset-0 size-full object-cover opacity-70" alt="" %}{% endif %}
       <span class="relative flex items-center gap-4 p-5"><span class="flex size-14 shrink-0 items-center justify-center rounded-full bg-white text-primary transition-transform group-hover:scale-105">{% icon "play" "size-6" %}</span><span class="font-semibold">{% trans "Play video" %}: {{ video|tr:"title" }}</span></span>
     </button>
   {% endif %}

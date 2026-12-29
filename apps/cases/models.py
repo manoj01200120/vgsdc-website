@@ -21,6 +21,7 @@ from wagtail.models import Orderable, PageManager
 from wagtail.query import PageQuerySet
 from wagtail.search import index
 
+from apps.core.image_crops import CropImageChooser
 from apps.core.models import BasePage
 
 
@@ -158,7 +159,7 @@ class ClinicalCasePage(BasePage):
         ),
         FieldRowPanel([FieldPanel("category"), FieldPanel("publication_date")]),
         FieldPanel("summary"),
-        FieldPanel("image"),
+        FieldPanel("image", widget=CropImageChooser("case-card", "case-cover", "share")),
         FieldPanel("description"),
         InlinePanel("images", label=_("image"), heading=_("Approved images")),
         FieldPanel("video"),
@@ -201,4 +202,7 @@ class CaseImage(Orderable):
     image = models.ForeignKey("wagtailimages.Image", on_delete=models.PROTECT, related_name="+")
     caption = models.CharField(max_length=250, blank=True)
 
-    panels = [FieldPanel("image"), FieldPanel("caption")]
+    panels = [
+        FieldPanel("image", widget=CropImageChooser("case-image")),
+        FieldPanel("caption"),
+    ]

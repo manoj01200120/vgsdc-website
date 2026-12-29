@@ -41,6 +41,7 @@ Apps may import from `core`. `pages`, `cases` and `engagement` may import from `
 | `GalleryItem` | Snippet with drafts | Exactly one of image or video |
 | `Testimonial` | Snippet with drafts | Text, video or both; optional procedure; language |
 | `CaseCategory`, `ClinicalCasePage`, `CaseImage` | Snippet, page | Approval fields required before going live |
+| `ImageCrop` | Plain model | One per image and placement. Ignored once the image file is replaced |
 | `AppointmentRequest`, `ContactEnquiry` | Plain model | Never a page, never public. Survive deletion of the doctor page |
 
 **Why pages?** Anything with its own address is a Wagtail page. That provides URLs, drafts, preview,
@@ -76,6 +77,18 @@ dark CMS colours. Do not put muted or link-coloured text straight on the waves.
 `motion.js` reveals content on scroll. Mark an element with `data-reveal` (or `="left"`, `"right"`,
 `"image"`), or a list with `data-reveal-each`. Do not mark forms people are filling in or long articles.
 Page cross-fades and hover effects are CSS only. All of it is off for people who prefer reduced motion.
+
+## Image crops
+
+`apps/core/placements.py` lists every place that shows an image, with its shape. Templates use
+`{% placed_picture image "doctor" %}` or `{% placed_image %}`, never `{% image %}` for photographs.
+A saved crop becomes the Wagtail filter `area-LEFT-TOP-WIDTH-HEIGHT-SIZE` (in 100,000ths, see
+`image_crops.py`), so each crop has its own rendition and the upload is never changed. Without a crop,
+Wagtail's automatic `fill` and focal point apply. The editor is `static/js/image-crop.js` with Cropper.js,
+and it saves to `/admin/image-crops/<id>/`, which needs permission to change that image.
+
+To add a place: add it to `placements.py`, use it in the template, and give the field
+`CropImageChooser("name")`, or `CropImageBlock(placements=["name"])` in a StreamField.
 
 ## Security
 

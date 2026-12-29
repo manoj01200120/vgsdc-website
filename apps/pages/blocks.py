@@ -2,9 +2,9 @@
 
 from django.utils.translation import gettext_lazy as _
 from wagtail import blocks
-from wagtail.images.blocks import ImageChooserBlock
 
 from apps.care.models import DoctorPage, ServicePage, SpecialityPage
+from apps.core.image_crops import CropImageBlock
 from apps.core.models import in_same_language
 from apps.media_library.models import Testimonial
 
@@ -32,7 +32,7 @@ class PageListBlock(SectionBlock):
 
 class WelcomeBlock(SectionBlock):
     text = blocks.RichTextBlock(features=TEXT_FEATURES)
-    image = ImageChooserBlock(required=False)
+    image = CropImageBlock(required=False, placements=["welcome"])
     link_text = blocks.CharBlock(max_length=60, required=False)
     link_page = blocks.PageChooserBlock(required=False)
 
@@ -88,7 +88,7 @@ class TestimonialsBlock(PageListBlock):
 class FacilityBlock(blocks.StructBlock):
     title = blocks.CharBlock(max_length=80)
     text = blocks.TextBlock(max_length=240)
-    image = ImageChooserBlock(required=False)
+    image = CropImageBlock(required=False, placements=["facility"])
 
 
 class FacilitiesBlock(SectionBlock):
@@ -100,7 +100,7 @@ class FacilitiesBlock(SectionBlock):
 
 
 class BannerBlock(SectionBlock):
-    image = ImageChooserBlock(required=False)
+    image = CropImageBlock(required=False, placements=["banner"])
     button_text = blocks.CharBlock(max_length=60, required=False)
     button_page = blocks.PageChooserBlock(required=False)
 
@@ -139,7 +139,7 @@ class HomeSections(blocks.StreamBlock):
 
 
 class ImageBlock(blocks.StructBlock):
-    image = ImageChooserBlock()
+    image = CropImageBlock(placements=["text-image"])
     caption = blocks.CharBlock(max_length=200, required=False)
 
     class Meta:

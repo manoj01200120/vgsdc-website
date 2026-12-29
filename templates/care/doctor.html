@@ -1,8 +1,8 @@
-{% extends "base.html" %}{% load i18n wagtailcore_tags wagtailimages_tags site_tags %}
+{% extends "base.html" %}{% load i18n wagtailcore_tags site_tags %}
 {% block content %}
 <div class="border-b border-line">
   <div class="shell grid items-center gap-12 py-14 lg:grid-cols-[22rem_1fr] lg:gap-20 lg:py-20">
-    <div data-reveal="left" class="p-6"><div class="ringed mx-auto w-full max-w-72 lg:max-w-none">{% if page.image %}{% image page.image fill-720x720 format-webp loading="eager" alt=page.title %}{% endif %}</div></div>
+    <div data-reveal="left" class="p-6"><div class="ringed mx-auto w-full max-w-72 lg:max-w-none">{% if page.image %}{% placed_picture page.image "doctor" sizes="(min-width: 64rem) 22rem, 18rem" loading="eager" alt=page.title %}{% endif %}</div></div>
     <div>
       {% with parent=page.get_parent %}<nav aria-label="{% trans 'Breadcrumb' %}" class="mb-5"><a class="link" href="{% pageurl parent %}">{{ parent.title }}</a></nav>{% endwith %}
       <h1 data-reveal class="h-page">{{ page.title }}</h1>

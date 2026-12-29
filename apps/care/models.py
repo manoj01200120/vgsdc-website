@@ -13,6 +13,7 @@ from wagtail.admin.panels import FieldPanel, FieldRowPanel, InlinePanel, MultiFi
 from wagtail.fields import RichTextField
 from wagtail.models import Orderable
 
+from apps.core.image_crops import CropImageChooser
 from apps.core.models import (
     BasePage,
     OpeningTimeBase,
@@ -51,8 +52,14 @@ class DirectoryIndexPage(BasePage):
         return context
 
 
+def image_chooser(placement):
+    return CropImageChooser(f"{placement}-card", f"{placement}-detail", "share")
+
+
 class DirectoryPage(BasePage):
     """Shared fields of one directory entry."""
+
+    placement = ""  # Start of the names in apps/core/placements.py.
 
     summary = models.TextField(
         max_length=300, help_text=_("One or two sentences, used in lists and search results.")
@@ -62,15 +69,19 @@ class DirectoryPage(BasePage):
     )
     body = RichTextField(blank=True, features=BODY_FEATURES)
 
-    content_panels = BasePage.content_panels + [
-        FieldPanel("summary"),
-        FieldPanel("image"),
-        FieldPanel("body"),
-    ]
     subpage_types = []
 
     class Meta:
         abstract = True
+
+
+    @property
+    def card_placement(self):
+        return f"{self.placement}-card"
+
+    @property
+    def detail_placement(self):
+        return f"{self.placement}-detail"
 
 
 # --- Specialities ---------------------------------------------------------
@@ -89,8 +100,14 @@ class SpecialityIndexPage(DirectoryIndexPage):
 
 
 class SpecialityPage(DirectoryPage):
+    content_panels = BasePage.content_panels + [
+        FieldPanel("summary"),
+        FieldPanel("image", widget=image_chooser("speciality")),
+        FieldPanel("body"),
+    ]
     parent_page_types = ["care.SpecialityIndexPage"]
     template = "care/speciality.html"
+    placement = "speciality"
 
     class Meta:
         verbose_name = _("speciality")
@@ -152,11 +169,12 @@ class ServicePage(SpecialityChild):
         FieldPanel("summary"),
         FieldPanel("speciality"),
         FieldPanel("is_featured"),
-        FieldPanel("image"),
+        FieldPanel("image", widget=image_chooser("service")),
         FieldPanel("body"),
     ]
     parent_page_types = ["care.ServiceIndexPage"]
     template = "care/service.html"
+    placement = "service"
 
     class Meta:
         verbose_name = _("medical service")
@@ -201,7 +219,7 @@ class ProcedurePage(SpecialityChild):
     content_panels = BasePage.content_panels + [
         FieldPanel("summary"),
         FieldPanel("speciality"),
-        FieldPanel("image"),
+        FieldPanel("image", widget=image_chooser("procedure")),
         FieldPanel("body"),
         FieldPanel("preparation"),
         FieldPanel("recovery"),
@@ -209,6 +227,7 @@ class ProcedurePage(SpecialityChild):
     ]
     parent_page_types = ["care.ProcedureIndexPage"]
     template = "care/procedure.html"
+    placement = "procedure"
 
     class Meta:
         verbose_name = _("procedure")
@@ -243,11 +262,12 @@ class EquipmentPage(DirectoryPage):
     content_panels = BasePage.content_panels + [
         FieldPanel("summary"),
         FieldRowPanel([FieldPanel("manufacturer"), FieldPanel("model_name")]),
-        FieldPanel("image"),
+        FieldPanel("image", widget=image_chooser("equipment")),
         FieldPanel("body"),
     ]
     parent_page_types = ["care.EquipmentIndexPage"]
     template = "care/equipment.html"
+    placement = "equipment"
 
     class Meta:
         verbose_name = _("medical equipment")
@@ -312,7 +332,7 @@ class DoctorPage(BasePage):
     accepts_appointments = models.BooleanField(_("can be chosen for appointments"), default=True)
 
     content_panels = BasePage.content_panels + [
-        FieldPanel("image"),
+        FieldPanel("image", widget=CropImageChooser("doctor", "share")),
         MultiFieldPanel(
             [
                 FieldPanel("specialisation"),

@@ -1,9 +1,9 @@
-{% load wagtailcore_tags wagtailimages_tags %}
+{% load wagtailcore_tags site_tags %}
 <section class="on-dark veil-ink text-white">
   <div class="shell grid items-center gap-12 py-16 lg:grid-cols-[1.3fr_1fr] lg:py-24">
     <div data-reveal="left"><h2 class="h-section max-w-xl">{{ self.heading }}</h2>
       {% if self.intro %}<p class="mt-4 max-w-xl text-lg text-white/85">{{ self.intro }}</p>{% endif %}
       {% if self.button_page and self.button_text %}<a class="btn btn-light mt-8" href="{% pageurl self.button_page.localized %}">{{ self.button_text }}</a>{% endif %}</div>
-    {% if self.image %}<div data-reveal="image" class="photo aspect-[4/3]">{% image self.image fill-880x660 format-webp loading="lazy" %}</div>{% endif %}
+    {% if self.image %}<div data-reveal="image" class="photo aspect-[4/3]">{% placed_picture self.image "banner" sizes="(min-width: 64rem) 32rem, 92vw" loading="lazy" %}</div>{% endif %}
   </div>
 </section>

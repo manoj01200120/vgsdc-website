@@ -119,6 +119,6 @@ Page content is translated in the CMS. Fixed labels, such as buttons, are in
 
 ## Licences of bundled assets
 
-Anek, Noto and Source Serif fonts: SIL Open Font License. Lucide icons: ISC. Simple Icons: CC0;
+Anek, Noto and Source Serif fonts: SIL Open Font License. Lucide icons: ISC. Cropper.js: MIT. Simple Icons: CC0;
 the brand marks belong to their owners. Sample pictures, the sample video and the ring animation were
 made for this project.

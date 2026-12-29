@@ -4,6 +4,7 @@ from wagtail.admin.panels import FieldPanel, MultiFieldPanel
 from wagtail.fields import StreamField
 
 from apps.care.models import SpecialityPage
+from apps.core.image_crops import CropImageChooser
 from apps.core.models import BasePage, in_same_language
 
 from .blocks import BodyBlocks, HomeSections
@@ -16,12 +17,26 @@ class HomePage(BasePage):
     hero_title = models.CharField(_("main heading"), max_length=90)
     hero_text = models.TextField(_("introduction"), max_length=260, blank=True)
     hero_button_text = models.CharField(_("button text"), max_length=40, blank=True)
+    hero_image = models.ForeignKey(
+        "wagtailimages.Image",
+        verbose_name=_("photograph"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text=_("Optional. Shown beside the main heading, or below it on phones."),
+    )
     sections = StreamField(HomeSections(), blank=True)
 
     content_panels = BasePage.content_panels + [
         FieldPanel("announcement"),
         MultiFieldPanel(
-            [FieldPanel("hero_title"), FieldPanel("hero_text"), FieldPanel("hero_button_text")],
+            [
+                FieldPanel("hero_title"),
+                FieldPanel("hero_text"),
+                FieldPanel("hero_button_text"),
+                FieldPanel("hero_image", widget=CropImageChooser("hero", "share")),
+            ],
             heading=_("Top of the page"),
         ),
         FieldPanel("sections"),

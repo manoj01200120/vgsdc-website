@@ -3,10 +3,11 @@ import re
 
 from django import template
 from django.templatetags.static import static
-from django.utils.html import format_html
+from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 
 from apps.core.context import language_links
+from apps.core.image_crops import renditions, saved_crop
 from apps.core.models import translated
 
 register = template.Library()
@@ -44,6 +45,50 @@ def icon(name, css="size-5"):
         static("img/icons.svg"),
         name,
     )
+
+
+@register.simple_tag(takes_context=True)
+def placed_picture(context, image, placement, sizes="100vw", alt=None, **attrs):
+    """A responsive <picture>, cut exactly as saved in the CMS crop editor."""
+    made = renditions(image, placement, ["webp", "jpeg"], context.get("request"))
+
+    def srcset(kind):
+        # Small originals are not enlarged, so two sizes can turn out the same.
+        by_width = {item.width: item for item in made[kind]}
+        return ", ".join(f"{item.url} {width}w" for width, item in sorted(by_width.items()))
+
+    largest = made["jpeg"][-1]
+    attrs = {
+        "src": largest.url,
+        "srcset": srcset("jpeg"),
+        "sizes": sizes,
+        "width": largest.width,
+        "height": largest.height,
+        "alt": image.default_alt_text if alt is None else alt,
+        **attrs,
+    }
+    return format_html(
+        '<picture><source type="image/webp" srcset="{}" sizes="{}"><img{}></picture>',
+        srcset("webp"),
+        sizes,
+        format_html_join("", ' {}="{}"', attrs.items()),
+    )
+
+
+@register.simple_tag(takes_context=True)
+def placed_image(context, image, placement, format="webp", box=None):
+    """One rendition, for use with "as". "box" is a larger limit, such as 1800x1400."""
+    if not image:
+        return None
+    limit = tuple(int(side) for side in box.split("x")) if box else None
+    return renditions(image, placement, [format], context.get("request"), box=limit)[format][-1]
+
+
+@register.simple_tag(takes_context=True)
+def placed_shape(context, image, placement):
+    """The shape chosen in the crop editor, where a placement allows several."""
+    crop = saved_crop(image, placement, context.get("request"))
+    return crop.shape if crop else ""
 
 
 @register.simple_tag(takes_context=True)

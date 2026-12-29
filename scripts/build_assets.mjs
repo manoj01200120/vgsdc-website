@@ -24,6 +24,12 @@ for (const [name, subsets] of FONTS) {
 }
 writeFileSync("assets/css/fonts.css", css);
 
+// The crop editor in the CMS (MIT licence).
+mkdirSync("static/vendor", { recursive: true });
+for (const file of ["cropper.min.js", "cropper.min.css"]) {
+  copyFileSync(`node_modules/cropperjs/dist/${file}`, `static/vendor/${file}`);
+}
+
 const LINE_ICONS = {
   phone: "phone", mail: "mail", pin: "map-pin", clock: "clock", calendar: "calendar-days",
   arrow: "arrow-right", external: "arrow-up-right", menu: "menu", close: "x", play: "play",

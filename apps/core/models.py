@@ -27,6 +27,7 @@ from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
 from wagtail.models import Orderable, Page
 
 from .forms import ColourInput
+from .image_crops import CropImageChooser
 from .validators import HostValidator, contrast_ratio, validate_hex_colour, validate_phone
 
 
@@ -271,10 +272,10 @@ class BrandingSettings(BaseSiteSetting):
     panels = [
         MultiFieldPanel(
             [
-                FieldPanel("logo"),
-                FieldPanel("logo_on_dark"),
-                FieldPanel("favicon"),
-                FieldPanel("default_social_image"),
+                FieldPanel("logo", widget=CropImageChooser("logo")),
+                FieldPanel("logo_on_dark", widget=CropImageChooser("logo-dark")),
+                FieldPanel("favicon", widget=CropImageChooser("favicon")),
+                FieldPanel("default_social_image", widget=CropImageChooser("share")),
             ],
             heading=_("Logo and images"),
         ),
@@ -474,6 +475,44 @@ class SocialSettings(BaseSiteSetting):
         return [{"key": key, "label": label, "url": url} for key, label, url in networks if url]
 
 
+# --- Image crops ----------------------------------------------------------
+
+
+class ImageCrop(models.Model):
+    """The part of an image to show in one placement. See placements.py and image_crops.py."""
+
+    image = models.ForeignKey("wagtailimages.Image", on_delete=models.CASCADE, related_name="crops")
+    placement = models.CharField(max_length=30)
+    shape = models.CharField(max_length=10, blank=True)
+    left = models.PositiveIntegerField()
+    top = models.PositiveIntegerField()
+    width = models.PositiveIntegerField()
+    height = models.PositiveIntegerField()
+    file_hash = models.CharField(max_length=40, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    # A crop is part of the image. It must not count as a place where the image is used.
+    wagtail_reference_index_ignore = True
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["image", "placement"], name="one_crop_per_placement"),
+            models.CheckConstraint(
+                condition=models.Q(width__gt=0, height__gt=0), name="image_crop_not_empty"
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.image_id}: {self.placement}"
+
+    def fits(self, image):
+        """False once a different file has been uploaded: the old crop would cut the wrong part."""
+        return self.file_hash == image.file_hash
+
+    def as_dict(self):
+        return {"shape": self.shape, "area": [self.left, self.top, self.width, self.height]}
+
+
 # --- Pages ----------------------------------------------------------------
 
 
@@ -511,7 +550,7 @@ class BasePage(Page):
                 FieldPanel("slug"),
                 FieldPanel("seo_title"),
                 FieldPanel("search_description"),
-                FieldPanel("social_image"),
+                FieldPanel("social_image", widget=CropImageChooser("share")),
             ],
             heading=_("Search engines and sharing"),
         ),

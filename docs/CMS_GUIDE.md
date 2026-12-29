@@ -39,6 +39,14 @@ button at the top right to see it. Open the menu beside Save draft and choose Pu
 **Replace sample content.** Edit the entry, enter the real details, choose a real photograph, then untick
 "Sample content" under Promote. The label disappears when you publish.
 
+**Crop a photograph.** After choosing an image, press Crop beside it. Drag the picture or the frame, zoom, and
+drag the corners until "On the website" looks right, then Save crop. For a doctor, keep the whole head inside
+the circle. "Where it is shown" lets you set a different crop for each place. A crop appears on the website at
+once, without publishing the page, everywhere that image is used in that kind of place. The uploaded photograph
+is never changed, and "Reset to automatic" undoes the crop. If you replace the image file, crop it again.
+
+**Homepage photograph.** Pages > Home > Edit, under "Top of the page". The Kannada homepage has its own.
+
 **Change the menu.** On a page, open Promote. "Show in menus" adds it, and "Menu position" chooses where.
 
 **Search engine text.** Open Promote and fill in the title tag and meta description.
